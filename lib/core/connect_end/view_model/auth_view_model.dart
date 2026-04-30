@@ -378,7 +378,7 @@ class AuthViewModel extends BaseViewModel {
       );
       if (v['status'] == 'success') {
         Navigator.pop(context);
-        await AppUtils.snackbar(context, message: v['message']);
+        await AppUtils.snackbar(context, message: 'Verification successful..!');
         navigate.navigateTo(
           Routes.loginScreen,
           arguments: LoginScreenArguments(userType: 'patient'),
@@ -953,10 +953,9 @@ class AuthViewModel extends BaseViewModel {
       );
       Navigator.of(context).push(
         MaterialPageRoute(
-          builder:
-              (context) => WebViewScreen(
-                payStackUrl: _payStackPaymentModel?.authorizationUrl,
-              ),
+          builder: (context) => WebViewScreen(
+            payStackUrl: _payStackPaymentModel?.authorizationUrl,
+          ),
         ),
       );
     } catch (e) {
@@ -1270,136 +1269,133 @@ class AuthViewModel extends BaseViewModel {
   }
 
   loadingDialog(context) => showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: TextView(
-          text: 'Please wait..',
-          textAlign: TextAlign.center,
-          textStyle: GoogleFonts.gabarito(
-            color: AppColor.primary1,
-
-            fontSize: 20.2.sp,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            children: [
-              SizedBox(height: 20.h),
-              SpinKitPouringHourGlassRefined(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: TextView(
+              text: 'Please wait..',
+              textAlign: TextAlign.center,
+              textStyle: GoogleFonts.gabarito(
                 color: AppColor.primary1,
-                size: 50.sp,
+                fontSize: 20.2.sp,
+                fontWeight: FontWeight.w400,
               ),
-              SizedBox(height: 40.h),
-              TextView(
-                text: 'Loading...!',
-                textStyle: GoogleFonts.gabarito(
-                  color: AppColor.primary1,
-                  fontSize: 17.2.sp,
-                  fontWeight: FontWeight.w400,
-                ),
+            ),
+            content: SingleChildScrollView(
+              child: Column(
+                children: [
+                  SizedBox(height: 20.h),
+                  SpinKitPouringHourGlassRefined(
+                    color: AppColor.primary1,
+                    size: 50.sp,
+                  ),
+                  SizedBox(height: 40.h),
+                  TextView(
+                    text: 'Loading...!',
+                    textStyle: GoogleFonts.gabarito(
+                      color: AppColor.primary1,
+                      fontSize: 17.2.sp,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       );
-    },
-  );
 
   selectSpecDialog(context) => showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: TextView(
-          text: 'Select Role',
-          textStyle: GoogleFonts.gabarito(
-            color: AppColor.primary1,
-            fontSize: 23.2.sp,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 12.20.h),
-              GestureDetector(
-                onTap: () {
-                  selectedRole = 'doctor';
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: TextView(
+              text: 'Select Role',
+              textStyle: GoogleFonts.gabarito(
+                color: AppColor.primary1,
+                fontSize: 23.2.sp,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            content: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 12.20.h),
+                  GestureDetector(
+                    onTap: () {
+                      selectedRole = 'doctor';
 
-                  Navigator.pop(context);
-                  notifyListeners();
-                },
-                child: SizedBox(
-                  width: double.infinity,
-                  child: TextView(
-                    text: 'Doctor',
-                    textStyle: GoogleFonts.gabarito(
-                      color: AppColor.black,
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w400,
+                      Navigator.pop(context);
+                      notifyListeners();
+                    },
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: TextView(
+                        text: 'Doctor',
+                        textStyle: GoogleFonts.gabarito(
+                          color: AppColor.black,
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-              Divider(color: AppColor.primary1),
-              GestureDetector(
-                onTap: () {
-                  selectedRole = 'pharmacy';
+                  Divider(color: AppColor.primary1),
+                  GestureDetector(
+                    onTap: () {
+                      selectedRole = 'pharmacy';
 
-                  Navigator.pop(context);
-                  notifyListeners();
-                },
-                child: SizedBox(
-                  width: double.infinity,
-                  child: TextView(
-                    text: 'Pharmacy',
-                    textStyle: GoogleFonts.gabarito(
-                      color: AppColor.black,
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w400,
+                      Navigator.pop(context);
+                      notifyListeners();
+                    },
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: TextView(
+                        text: 'Pharmacy',
+                        textStyle: GoogleFonts.gabarito(
+                          color: AppColor.black,
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-              Divider(color: AppColor.primary1),
-              GestureDetector(
-                onTap: () {
-                  selectedRole = 'lab_technician';
-                  Navigator.pop(context);
-                  notifyListeners();
-                },
-                child: SizedBox(
-                  width: double.infinity,
-                  child: TextView(
-                    text: 'Lab Technician',
-                    textStyle: GoogleFonts.gabarito(
-                      color: AppColor.black,
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w400,
+                  Divider(color: AppColor.primary1),
+                  GestureDetector(
+                    onTap: () {
+                      selectedRole = 'lab_technician';
+                      Navigator.pop(context);
+                      notifyListeners();
+                    },
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: TextView(
+                        text: 'Lab Technician',
+                        textStyle: GoogleFonts.gabarito(
+                          color: AppColor.black,
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                  SizedBox(height: 20.h),
+                ],
               ),
-              SizedBox(height: 20.h),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       );
-    },
-  );
 
   getDoctorsGridCount(List<GetAllDoctorsResponseModel>? length1) {
     if (_searchedDoctorResponseModelList == null) {
       return length1!.length;
     } else if (_searchedDoctorResponseModelList != null &&
         _searchedDoctorResponseModelList!
-            .searchedDoctorResponseModelList
-            .isNotEmpty) {
+            .searchedDoctorResponseModelList.isNotEmpty) {
       return _searchedDoctorResponseModelList
-          ?.searchedDoctorResponseModelList
-          .length;
+          ?.searchedDoctorResponseModelList.length;
     }
     notifyListeners();
     return 0;
@@ -1415,170 +1411,162 @@ class AuthViewModel extends BaseViewModel {
   homeGridView({double? mainAxisExtent}) {
     final isSearching =
         query.isNotEmpty && _searchedDoctorResponseModelList != null;
-    final doctorsList =
-        isSearching
-            ? _searchedDoctorResponseModelList!.searchedDoctorResponseModelList
-            : _getAllDoctorsResponseModelList?.getAllDoctorsResponseModelList ??
-                [];
+    final doctorsList = isSearching
+        ? _searchedDoctorResponseModelList!.searchedDoctorResponseModelList
+        : _getAllDoctorsResponseModelList?.getAllDoctorsResponseModelList ?? [];
 
     return doctorsList.isEmpty
         ? Center(
-          child: TextView(
-            text: 'No Available Doctor',
-            textStyle: GoogleFonts.dmSans(
-              color: AppColor.darkindgrey,
-              fontSize: 17.80.sp,
-              fontWeight: FontWeight.w500,
+            child: TextView(
+              text: 'No Available Doctor',
+              textStyle: GoogleFonts.dmSans(
+                color: AppColor.darkindgrey,
+                fontSize: 17.80.sp,
+                fontWeight: FontWeight.w500,
+              ),
             ),
-          ),
-        )
+          )
         : GridView.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            mainAxisExtent: Platform.isIOS ? mainAxisExtent : 210,
-          ),
-          itemCount: doctorsList.length,
-          itemBuilder: (context, index) {
-            dynamic doctor = doctorsList[index];
-            final doctorName =
-                '${doctor.firstName ?? ''} ${doctor.lastName ?? ''}'
-                    .capitalize();
-            final specialization =
-                doctor.specialization != null ? doctor.specialization.name : '';
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+              mainAxisExtent: Platform.isIOS ? mainAxisExtent : 210,
+            ),
+            itemCount: doctorsList.length,
+            itemBuilder: (context, index) {
+              dynamic doctor = doctorsList[index];
+              final doctorName =
+                  '${doctor.firstName ?? ''} ${doctor.lastName ?? ''}'
+                      .capitalize();
+              final specialization = doctor.specialization != null
+                  ? doctor.specialization.name
+                  : '';
 
-            return GestureDetector(
-              onTap: () {
-                navigate.navigateTo(
-                  Routes.profileScreen,
-                  arguments: ProfileScreenArguments(id: doctor.id.toString()),
-                );
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: AppColor.funnyLookingGrey.withOpacity(0.3),
+              return GestureDetector(
+                onTap: () {
+                  navigate.navigateTo(
+                    Routes.profileScreen,
+                    arguments: ProfileScreenArguments(id: doctor.id.toString()),
+                  );
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColor.funnyLookingGrey.withOpacity(0.3),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ClipRRect(
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(10),
+                        ),
+                        child: Image.network(
+                          imageString(index),
+                          height: 120.h,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              shimmerViewPharm(),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(8.w),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 120.w,
+                              child: TextView(
+                                text: 'Dr. $doctorName',
+                                maxLines: 1,
+                                textOverflow: TextOverflow.ellipsis,
+                                textStyle: GoogleFonts.gabarito(
+                                  color: AppColor.black,
+                                  fontSize: 16.0.sp,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                            TextView(
+                              text: specialization,
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.grey,
+                                fontSize: 12.0.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            SizedBox(height: 14.0.h),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 1.w,
+                                    horizontal: 4.w,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(4),
+                                    color: AppColor.primary,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.star,
+                                        color: AppColor.white,
+                                        size: 15.0.sp,
+                                      ),
+                                      SizedBox(width: 2.w),
+                                      TextView(
+                                        text: '4.8',
+                                        textStyle: GoogleFonts.dmSans(
+                                          color: AppColor.white,
+                                          fontSize: 12.0.sp,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ClipRRect(
-                      borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(10),
-                      ),
-                      child: Image.network(
-                        imageString(index),
-                        height: 120.h,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                        errorBuilder:
-                            (context, error, stackTrace) => shimmerViewPharm(),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.all(8.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: 120.w,
-                            child: TextView(
-                              text: 'Dr. $doctorName',
-                              maxLines: 1,
-                              textOverflow: TextOverflow.ellipsis,
-                              textStyle: GoogleFonts.gabarito(
-                                color: AppColor.black,
-                                fontSize: 16.0.sp,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                          TextView(
-                            text: specialization,
-                            textStyle: GoogleFonts.gabarito(
-                              color: AppColor.grey,
-                              fontSize: 12.0.sp,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                          SizedBox(height: 14.0.h),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  vertical: 1.w,
-                                  horizontal: 4.w,
-                                ),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4),
-                                  color: AppColor.primary,
-                                ),
-                                child: Row(
-                                  children: [
-                                    Icon(
-                                      Icons.star,
-                                      color: AppColor.white,
-                                      size: 15.0.sp,
-                                    ),
-                                    SizedBox(width: 2.w),
-                                    TextView(
-                                      text: '4.8',
-                                      textStyle: GoogleFonts.dmSans(
-                                        color: AppColor.white,
-                                        fontSize: 12.0.sp,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
+              );
+            },
+          );
   }
 
   String imageString(int index) {
     if (query != '' &&
         _searchedDoctorResponseModelList != null &&
         _searchedDoctorResponseModelList!
-            .searchedDoctorResponseModelList
-            .isNotEmpty) {
+            .searchedDoctorResponseModelList.isNotEmpty) {
       return _searchedDoctorResponseModelList!
-                      .searchedDoctorResponseModelList[index]
-                      .profileImage !=
+                      .searchedDoctorResponseModelList[index].profileImage !=
                   null &&
               _searchedDoctorResponseModelList!
-                  .searchedDoctorResponseModelList[index]
-                  .profileImage!
+                  .searchedDoctorResponseModelList[index].profileImage!
                   .contains('https')
           ? _searchedDoctorResponseModelList!
-              .searchedDoctorResponseModelList[index]
-              .profileImage!
+              .searchedDoctorResponseModelList[index].profileImage!
           : 'https://res.cloudinary.com/dnv6yelbr/image/upload/v1747827538/${_searchedDoctorResponseModelList!.searchedDoctorResponseModelList[index].profileImage ?? ''}';
     } else if (_getAllDoctorsResponseModelList != null) {
       return _getAllDoctorsResponseModelList!
-                      .getAllDoctorsResponseModelList![index]
-                      .profileImage !=
+                      .getAllDoctorsResponseModelList![index].profileImage !=
                   null &&
               _getAllDoctorsResponseModelList!
-                  .getAllDoctorsResponseModelList![index]
-                  .profileImage!
+                  .getAllDoctorsResponseModelList![index].profileImage!
                   .contains('https')
           ? _getAllDoctorsResponseModelList!
-              .getAllDoctorsResponseModelList![index]
-              .profileImage!
+              .getAllDoctorsResponseModelList![index].profileImage!
           : 'https://res.cloudinary.com/dnv6yelbr/image/upload/v1747827538/${_getAllDoctorsResponseModelList!.getAllDoctorsResponseModelList![index].profileImage ?? ''}';
     }
     return '';
@@ -1808,98 +1796,103 @@ class AuthViewModel extends BaseViewModel {
   }
 
   boxMessage(context, {ReceivedMessageResponseModel? message}) => Column(
-    children: [
-      message?.senderType == "MydocLab\\Models\\Doctor"
-          ? Align(
-            alignment: Alignment.topLeft,
-            child: Container(
-              margin: EdgeInsets.only(left: 20.w, right: 100.w, bottom: 20.w),
-
-              padding: EdgeInsets.symmetric(vertical: 4.w, horizontal: 10.w),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(10),
-                  topRight: Radius.circular(10),
-                  bottomLeft: Radius.circular(0),
-                  bottomRight: Radius.circular(10),
-                ),
-                color: AppColor.primary1.withOpacity(.1),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TextView(
-                    text: message?.message ?? '',
-                    textStyle: GoogleFonts.dmSans(
-                      fontSize: 15.2.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.darkindgrey,
-                    ),
-                  ),
-                  TextView(
-                    text: DateFormat('hh:mma').format(
-                      DateTime.parse(message!.updatedAt.toString()).toLocal(),
-                    ),
-                    textStyle: GoogleFonts.dmSans(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w400,
-                      color: AppColor.darkindgrey,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          )
-          : Align(
-            alignment: Alignment.topRight,
-            child: Container(
-              margin: EdgeInsets.only(right: 20.w, left: 100.w, bottom: 20.w),
-              padding: EdgeInsets.symmetric(vertical: 4.w, horizontal: 10.w),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(10),
-                  topRight: Radius.circular(10),
-                  bottomLeft: Radius.circular(10),
-                  bottomRight: Radius.circular(0),
-                ),
-                color: AppColor.primary1,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  TextView(
-                    text: message?.message ?? '',
-                    textStyle: GoogleFonts.dmSans(
-                      fontSize: 15.2.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.white,
-                    ),
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      TextView(
-                        text: DateFormat('hh:mma').format(
-                          DateTime.parse(
-                            message!.updatedAt.toString(),
-                          ).toLocal(),
-                        ),
-                        textStyle: GoogleFonts.dmSans(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w400,
-                          color: AppColor.white,
-                        ),
+        children: [
+          message?.senderType == "MydocLab\\Models\\Doctor"
+              ? Align(
+                  alignment: Alignment.topLeft,
+                  child: Container(
+                    margin:
+                        EdgeInsets.only(left: 20.w, right: 100.w, bottom: 20.w),
+                    padding:
+                        EdgeInsets.symmetric(vertical: 4.w, horizontal: 10.w),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(10),
+                        topRight: Radius.circular(10),
+                        bottomLeft: Radius.circular(0),
+                        bottomRight: Radius.circular(10),
                       ),
-                      SizedBox(width: 4.w),
-                      Icon(Icons.check, color: AppColor.white, size: 14.sp),
-                    ],
+                      color: AppColor.primary1.withOpacity(.1),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TextView(
+                          text: message?.message ?? '',
+                          textStyle: GoogleFonts.dmSans(
+                            fontSize: 15.2.sp,
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.darkindgrey,
+                          ),
+                        ),
+                        TextView(
+                          text: DateFormat('hh:mma').format(
+                            DateTime.parse(message!.updatedAt.toString())
+                                .toLocal(),
+                          ),
+                          textStyle: GoogleFonts.dmSans(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w400,
+                            color: AppColor.darkindgrey,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-            ),
-          ),
-    ],
-  );
+                )
+              : Align(
+                  alignment: Alignment.topRight,
+                  child: Container(
+                    margin:
+                        EdgeInsets.only(right: 20.w, left: 100.w, bottom: 20.w),
+                    padding:
+                        EdgeInsets.symmetric(vertical: 4.w, horizontal: 10.w),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(10),
+                        topRight: Radius.circular(10),
+                        bottomLeft: Radius.circular(10),
+                        bottomRight: Radius.circular(0),
+                      ),
+                      color: AppColor.primary1,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        TextView(
+                          text: message?.message ?? '',
+                          textStyle: GoogleFonts.dmSans(
+                            fontSize: 15.2.sp,
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.white,
+                          ),
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            TextView(
+                              text: DateFormat('hh:mma').format(
+                                DateTime.parse(
+                                  message!.updatedAt.toString(),
+                                ).toLocal(),
+                              ),
+                              textStyle: GoogleFonts.dmSans(
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w400,
+                                color: AppColor.white,
+                              ),
+                            ),
+                            SizedBox(width: 4.w),
+                            Icon(Icons.check,
+                                color: AppColor.white, size: 14.sp),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+        ],
+      );
 
   void scrollToBottom() {
     if (scrollController1.hasClients) {
@@ -1952,10 +1945,9 @@ class AuthViewModel extends BaseViewModel {
   }
 
   showCheckoutModal(BuildContext context) => showDialog(
-    context: context,
-    barrierDismissible: true,
-    builder:
-        (ctxt) => Dialog(
+        context: context,
+        barrierDismissible: true,
+        builder: (ctxt) => Dialog(
           backgroundColor: Colors.transparent,
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.w),
@@ -2004,26 +1996,24 @@ class AuthViewModel extends BaseViewModel {
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w500,
                   ),
-                  onPressed:
-                      () => checkOut(
-                        context,
-                        checkout: ch.CheckoutEntityModel(
-                          items: items,
-                          paymentMethod: 'wallet',
-                        ),
-                      ),
+                  onPressed: () => checkOut(
+                    context,
+                    checkout: ch.CheckoutEntityModel(
+                      items: items,
+                      paymentMethod: 'wallet',
+                    ),
+                  ),
                 ),
               ],
             ),
           ),
         ),
-  );
+      );
 
   showCheckoutSuccessfulModal(BuildContext context) => showDialog(
-    context: context,
-    barrierDismissible: true,
-    builder:
-        (ctxt) => Dialog(
+        context: context,
+        barrierDismissible: true,
+        builder: (ctxt) => Dialog(
           backgroundColor: Colors.transparent,
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.w),
@@ -2082,7 +2072,7 @@ class AuthViewModel extends BaseViewModel {
             ),
           ),
         ),
-  );
+      );
 
   void modalBottomSheetTopUp(context) {
     showModalBottomSheet(
@@ -2156,40 +2146,40 @@ class AuthViewModel extends BaseViewModel {
                                 controller: amountController,
                                 validator: AppValidator.validateString(),
                               ),
-
                               SizedBox(height: 30.h),
-
                               !model.isLoading
                                   ? GestureDetector(
-                                    onTap: () {
-                                      if (formKey.currentState!.validate()) {
-                                        model.paymentTopUp(
-                                          context,
-                                          amount: amountController.text.trim(),
-                                        );
-                                      }
-                                    },
-                                    child: Container(
-                                      alignment: Alignment.center,
-                                      padding: EdgeInsets.all(10.w),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        color: AppColor.primary1,
-                                      ),
-                                      child: TextView(
-                                        text: 'Send',
-                                        textStyle: GoogleFonts.gabarito(
-                                          color: AppColor.white,
-                                          fontSize: 22.0.sp,
-                                          fontWeight: FontWeight.w600,
+                                      onTap: () {
+                                        if (formKey.currentState!.validate()) {
+                                          model.paymentTopUp(
+                                            context,
+                                            amount:
+                                                amountController.text.trim(),
+                                          );
+                                        }
+                                      },
+                                      child: Container(
+                                        alignment: Alignment.center,
+                                        padding: EdgeInsets.all(10.w),
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          color: AppColor.primary1,
+                                        ),
+                                        child: TextView(
+                                          text: 'Send',
+                                          textStyle: GoogleFonts.gabarito(
+                                            color: AppColor.white,
+                                            fontSize: 22.0.sp,
+                                            fontWeight: FontWeight.w600,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  )
+                                    )
                                   : SpinKitCircle(
-                                    color: AppColor.primary1,
-                                    size: 34.sp,
-                                  ),
+                                      color: AppColor.primary1,
+                                      size: 34.sp,
+                                    ),
                             ],
                           ),
                         ),

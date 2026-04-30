@@ -50,7 +50,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return ViewModelBuilder<AuthViewModel>.reactive(
       viewModelBuilder: () => locator<AuthViewModel>(),
       onViewModelReady: (model) {
-        model.specializationList();
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          model.specializationList();
+        });
       },
       disposeViewModel: false,
       builder: (_, AuthViewModel model, __) {
@@ -63,7 +65,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
               child: Column(
                 children: [
                   SvgPicture.asset(AppImage.hands, height: 40.h, width: 40.w),
-
                   SizedBox(height: 10.h),
                   TextView(
                     text: 'Sign Up',
@@ -128,80 +129,79 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   SizedBox(height: 20.h),
                   widget.userType == 'care-giver'
                       ? Column(
-                        children: [
-                          TextFormWidget(
-                            hint: 'Specialization',
-                            border: 10,
-                            isFilled: true,
-                            fillColor: AppColor.oneKindgrey,
-                            borderColor: AppColor.transparent,
-                            controller: roleController,
-                            readOnly: true,
-                            suffixWidget: PopupMenuButton<String>(
-                              onSelected: (String item) {
-                                // Handle the selected menu item
-                              },
-                              itemBuilder: (BuildContext context) {
-                                return [
-                                  if (model.specializationListModel != null &&
-                                      model
-                                          .specializationListModel!
-                                          .data!
-                                          .isNotEmpty)
-                                    ...model.specializationListModel!.data!.map(
-                                      (s) => PopupMenuItem<String>(
-                                        value: s.name,
-                                        child: TextView(
-                                          text: s.name ?? '',
-                                          textStyle: GoogleFonts.gabarito(
-                                            color: AppColor.darkindgrey,
-                                            fontSize: 15.40.sp,
-                                            fontWeight: FontWeight.w500,
+                          children: [
+                            TextFormWidget(
+                              hint: 'Specialization',
+                              border: 10,
+                              isFilled: true,
+                              fillColor: AppColor.oneKindgrey,
+                              borderColor: AppColor.transparent,
+                              controller: roleController,
+                              readOnly: true,
+                              suffixWidget: PopupMenuButton<String>(
+                                onSelected: (String item) {
+                                  // Handle the selected menu item
+                                },
+                                itemBuilder: (BuildContext context) {
+                                  return [
+                                    if (model.specializationListModel != null &&
+                                        model.specializationListModel!.data!
+                                            .isNotEmpty)
+                                      ...model.specializationListModel!.data!
+                                          .map(
+                                        (s) => PopupMenuItem<String>(
+                                          value: s.name,
+                                          child: TextView(
+                                            text: s.name ?? '',
+                                            textStyle: GoogleFonts.gabarito(
+                                              color: AppColor.darkindgrey,
+                                              fontSize: 15.40.sp,
+                                              fontWeight: FontWeight.w500,
+                                            ),
                                           ),
+                                          onTap: () {
+                                            roleController.text = s.name!;
+                                            specializedId = s.id.toString();
+                                            model.notifyListeners();
+                                          },
                                         ),
-                                        onTap: () {
-                                          roleController.text = s.name!;
-                                          specializedId = s.id.toString();
-                                          model.notifyListeners();
-                                        },
                                       ),
-                                    ),
-                                ];
-                              },
-                              child: Icon(
-                                Icons.arrow_drop_down_sharp,
-                                size: 20.sp,
-                                color: AppColor.darkindgrey,
-                              ), // Optional: Customize the button's icon
-                            ),
-                            validator: AppValidator.validateString(),
-                          ),
-                          SizedBox(height: 20.h),
-                          TextFormWidget(
-                            label: 'Select your role',
-                            border: 10,
-                            isFilled: true,
-                            readOnly: true,
-                            fillColor: AppColor.white,
-                            controller: TextEditingController(
-                              text: model.selectedRole,
-                            ),
-                            prefixWidget: Padding(
-                              padding: EdgeInsets.all(9.2.w),
-                              child: SvgPicture.asset(
-                                AppImage.spec,
-                                height: 20.h,
-                                width: 20.w,
+                                  ];
+                                },
+                                child: Icon(
+                                  Icons.arrow_drop_down_sharp,
+                                  size: 20.sp,
+                                  color: AppColor.darkindgrey,
+                                ), // Optional: Customize the button's icon
                               ),
+                              validator: AppValidator.validateString(),
                             ),
-                            suffixIcon: Icons.arrow_drop_down,
-                            onPasswordToggle:
-                                () => model.selectSpecDialog(context),
-                            validator: AppValidator.validateString(),
-                          ),
-                          SizedBox(height: 20.h),
-                        ],
-                      )
+                            SizedBox(height: 20.h),
+                            TextFormWidget(
+                              label: 'Select your role',
+                              border: 10,
+                              isFilled: true,
+                              readOnly: true,
+                              fillColor: AppColor.white,
+                              controller: TextEditingController(
+                                text: model.selectedRole,
+                              ),
+                              prefixWidget: Padding(
+                                padding: EdgeInsets.all(9.2.w),
+                                child: SvgPicture.asset(
+                                  AppImage.spec,
+                                  height: 20.h,
+                                  width: 20.w,
+                                ),
+                              ),
+                              suffixIcon: Icons.arrow_drop_down,
+                              onPasswordToggle: () =>
+                                  model.selectSpecDialog(context),
+                              validator: AppValidator.validateString(),
+                            ),
+                            SizedBox(height: 20.h),
+                          ],
+                        )
                       : SizedBox.shrink(),
                   TextFormWidget(
                     label: 'Email Address',
@@ -343,32 +343,30 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     children: [
                       GestureDetector(
                         onTap: () => setState(() => _onTap = !_onTap),
-                        child:
-                            !_onTap
-                                ? Container(
-                                  height: 20.0.h,
-                                  width: 21.0.w,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(2.r),
-                                    color: AppColor.grey.withOpacity(.3),
-                                  ),
-                                )
-                                : Container(
-                                  padding: EdgeInsets.all(1.2.w),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(2.r),
-                                    color: AppColor.grey.withOpacity(.3),
-                                  ),
-                                  child: Icon(
-                                    Icons.check,
-                                    color: AppColor.black,
-                                    size: 18.0.sp,
-                                    weight: 40.r,
-                                  ),
+                        child: !_onTap
+                            ? Container(
+                                height: 20.0.h,
+                                width: 21.0.w,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(2.r),
+                                  color: AppColor.grey.withOpacity(.3),
                                 ),
+                              )
+                            : Container(
+                                padding: EdgeInsets.all(1.2.w),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(2.r),
+                                  color: AppColor.grey.withOpacity(.3),
+                                ),
+                                child: Icon(
+                                  Icons.check,
+                                  color: AppColor.black,
+                                  size: 18.0.sp,
+                                  weight: 40.r,
+                                ),
+                              ),
                       ),
                       SizedBox(width: 20.w),
-
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -429,39 +427,39 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       if (formKey.currentState!.validate() && _onTap) {
                         widget.userType == 'care-giver'
                             ? model.careRegisterUser(
-                              context,
-                              registerEntity: CareGiverResiterEntityModel(
-                                firstName: fnameTextController.text.trim(),
-                                lastName: lnameTextController.text.trim(),
-                                phoneNumber: phoneTextController.text.trim(),
-                                confirmPassword:
-                                    confirmPasswordTextController.text.trim(),
-                                specializationId: specializedId,
-                                city: cityTextController.text.trim(),
-                                state: stateTextController.text.trim(),
-                                address: addressTextController.text.trim(),
-                                email: emailTextController.text.trim(),
-                                password: passwordTextController.text.trim(),
-                                role: model.selectedRole,
-                              ),
-                              userType: widget.userType,
-                            )
+                                context,
+                                registerEntity: CareGiverResiterEntityModel(
+                                  firstName: fnameTextController.text.trim(),
+                                  lastName: lnameTextController.text.trim(),
+                                  phoneNumber: phoneTextController.text.trim(),
+                                  confirmPassword:
+                                      confirmPasswordTextController.text.trim(),
+                                  specializationId: specializedId,
+                                  city: cityTextController.text.trim(),
+                                  state: stateTextController.text.trim(),
+                                  address: addressTextController.text.trim(),
+                                  email: emailTextController.text.trim(),
+                                  password: passwordTextController.text.trim(),
+                                  role: model.selectedRole,
+                                ),
+                                userType: widget.userType,
+                              )
                             : model.registerUser(
-                              context,
-                              registerEntity: RegistrationEntityModel(
-                                firstName: fnameTextController.text.trim(),
-                                lastName: lnameTextController.text.trim(),
-                                phoneNumber: phoneTextController.text.trim(),
-                                email: emailTextController.text.trim(),
-                                password: passwordTextController.text.trim(),
-                                city: cityTextController.text.trim(),
-                                confirmPassword:
-                                    confirmPasswordTextController.text.trim(),
-                                address: addressTextController.text.trim(),
-                                state: stateTextController.text.trim(),
-                              ),
-                              userType: widget.userType,
-                            );
+                                context,
+                                registerEntity: RegistrationEntityModel(
+                                  firstName: fnameTextController.text.trim(),
+                                  lastName: lnameTextController.text.trim(),
+                                  phoneNumber: phoneTextController.text.trim(),
+                                  email: emailTextController.text.trim(),
+                                  password: passwordTextController.text.trim(),
+                                  city: cityTextController.text.trim(),
+                                  confirmPassword:
+                                      confirmPasswordTextController.text.trim(),
+                                  address: addressTextController.text.trim(),
+                                  state: stateTextController.text.trim(),
+                                ),
+                                userType: widget.userType,
+                              );
                       } else {
                         AppUtils.snackbarTop(
                           context,

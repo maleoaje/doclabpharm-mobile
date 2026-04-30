@@ -55,26 +55,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       model.getDocDetailResponseModel?.original?.profileImage !=
                               null
                           ? Expanded(
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(10.r),
-                              child: Image.network(
-                                model
-                                        .getDocDetailResponseModel!
-                                        .original!
-                                        .profileImage!
-                                        .contains('https')
-                                    ? '${model.getDocDetailResponseModel?.original?.profileImage}'
-                                    : 'https://res.cloudinary.com/dnv6yelbr/image/upload/v1747827538/${model.getDocDetailResponseModel?.original?.profileImage}',
-
-                                height: 156.h,
-                                width: 120.w,
-                                fit: BoxFit.cover,
-                                errorBuilder:
-                                    (context, error, stackTrace) =>
-                                        shimmerViewDoc(),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(10.r),
+                                child: Image.network(
+                                  model.getDocDetailResponseModel!.original!
+                                          .profileImage!
+                                          .contains('https')
+                                      ? '${model.getDocDetailResponseModel?.original?.profileImage}'
+                                      : 'https://res.cloudinary.com/dnv6yelbr/image/upload/v1747827538/${model.getDocDetailResponseModel?.original?.profileImage}',
+                                  height: 156.h,
+                                  width: 120.w,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      shimmerViewDoc(),
+                                ),
                               ),
-                            ),
-                          )
+                            )
                           : shimmerViewDoc(),
                       SizedBox(width: 15.w),
                       Expanded(
@@ -97,12 +93,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             SizedBox(height: 8.h),
                             TextView(
-                              text:
-                                  model
-                                      .getDocDetailResponseModel
-                                      ?.original
-                                      ?.specialization
-                                      ?.name ??
+                              text: model.getDocDetailResponseModel?.original
+                                      ?.specialization?.name ??
                                   '',
                               textStyle: GoogleFonts.gabarito(
                                 color: AppColor.grey,
@@ -111,7 +103,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ),
                             SizedBox(height: 10.h),
-
                             Container(
                               width: 50.w,
                               padding: EdgeInsets.symmetric(
@@ -163,85 +154,78 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 SizedBox(height: 10.w),
                 !isTapped
                     ? surround_padding(
-                      value: 20.w,
-                      child: Wrap(
-                        children: [
-                          SizedBox(
-                            width: 350.w,
-                            child: TextView(
-                              text:
-                                  model
-                                      .getDocDetailResponseModel
-                                      ?.original
-                                      ?.about ??
-                                  '',
-                              textStyle: GoogleFonts.gabarito(
-                                color: AppColor.black,
-                                fontSize: 14.60.sp,
-                                fontWeight: FontWeight.w400,
-                              ),
-                              maxLines: 3,
-                              textOverflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-
-                          SizedBox(height: 10.w),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                isTapped = true;
-                              });
-                            },
-                            child: TextView(
-                              text: 'Read More',
-                              textStyle: GoogleFonts.gabarito(
-                                color: AppColor.green,
-                                fontSize: 14.60.sp,
-                                fontWeight: FontWeight.w400,
+                        value: 20.w,
+                        child: Wrap(
+                          children: [
+                            SizedBox(
+                              width: 350.w,
+                              child: TextView(
+                                text: model.getDocDetailResponseModel?.original
+                                        ?.about ??
+                                    '',
+                                textStyle: GoogleFonts.gabarito(
+                                  color: AppColor.black,
+                                  fontSize: 14.60.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                maxLines: 3,
+                                textOverflow: TextOverflow.ellipsis,
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    )
+                            SizedBox(height: 10.w),
+                            GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  isTapped = true;
+                                });
+                              },
+                              child: TextView(
+                                text: 'Read More',
+                                textStyle: GoogleFonts.gabarito(
+                                  color: AppColor.green,
+                                  fontSize: 14.60.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
                     : surround_padding(
-                      value: 20.w,
-                      child: Wrap(
-                        children: [
-                          SizedBox(
-                            child: TextView(
-                              text:
-                                  model
-                                      .getDocDetailResponseModel
-                                      ?.original
-                                      ?.about ??
-                                  '',
-                              textStyle: GoogleFonts.gabarito(
-                                color: AppColor.black,
-                                fontSize: 14.60.sp,
-                                fontWeight: FontWeight.w400,
+                        value: 20.w,
+                        child: Wrap(
+                          children: [
+                            SizedBox(
+                              child: TextView(
+                                text: model.getDocDetailResponseModel?.original
+                                        ?.about ??
+                                    '',
+                                textStyle: GoogleFonts.gabarito(
+                                  color: AppColor.black,
+                                  fontSize: 14.60.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
                               ),
                             ),
-                          ),
-                          SizedBox(width: 10.w),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                isTapped = false;
-                              });
-                            },
-                            child: TextView(
-                              text: 'Read Less',
-                              textStyle: GoogleFonts.gabarito(
-                                color: AppColor.green,
-                                fontSize: 14.60.sp,
-                                fontWeight: FontWeight.w400,
+                            SizedBox(width: 10.w),
+                            GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  isTapped = false;
+                                });
+                              },
+                              child: TextView(
+                                text: 'Read Less',
+                                textStyle: GoogleFonts.gabarito(
+                                  color: AppColor.green,
+                                  fontSize: 14.60.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
                 SizedBox(height: 20.w),
                 surround_padding(
                   value: 20.w,
@@ -261,29 +245,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (model.getDocDetailResponseModel != null &&
-                          model
-                              .getDocDetailResponseModel!
-                              .original!
-                              .availabilities!
-                              .isNotEmpty)
-                        ...model
-                            .getDocDetailResponseModel!
-                            .original!
+                          model.getDocDetailResponseModel!.original!
+                              .availabilities!.isNotEmpty)
+                        ...model.getDocDetailResponseModel!.original!
                             .availabilities!
                             .map(
-                              (e) => Padding(
-                                padding: EdgeInsets.only(bottom: 4.4.w),
-                                child: TextView(
-                                  text:
-                                      '${e.dayOfWeek?.capitalize()} :  ${e.startTime} - ${e.endTime}',
-                                  textStyle: GoogleFonts.gabarito(
-                                    color: AppColor.black,
-                                    fontSize: 15.20.sp,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
+                          (e) => Padding(
+                            padding: EdgeInsets.only(bottom: 4.4.w),
+                            child: TextView(
+                              text:
+                                  '${e.dayOfWeek?.capitalize()} :  ${e.startTime} - ${e.endTime}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.black,
+                                fontSize: 15.20.sp,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -316,10 +295,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       SizedBox(
                         width: 290.w,
                         child: Html(
-                          data:
-                              model
-                                  .getDocDetailResponseModel
-                                  ?.original
+                          data: model.getDocDetailResponseModel?.original
                                   ?.certifications ??
                               '',
                           shrinkWrap: true,
@@ -357,10 +333,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       SizedBox(
                         width: 300.w,
                         child: Html(
-                          data:
-                              model
-                                  .getDocDetailResponseModel
-                                  ?.original
+                          data: model.getDocDetailResponseModel?.original
                                   ?.experience ??
                               '',
                           shrinkWrap: true,
@@ -392,66 +365,57 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Row(
                     children: [
                       if (model.getDocDetailResponseModel != null &&
-                          model
-                              .getDocDetailResponseModel!
-                              .original!
-                              .availabilities!
-                              .isNotEmpty)
-                        ...model
-                            .getDocDetailResponseModel!
-                            .original!
+                          model.getDocDetailResponseModel!.original!
+                              .availabilities!.isNotEmpty)
+                        ...model.getDocDetailResponseModel!.original!
                             .availabilities!
                             .map(
-                              (o) => GestureDetector(
-                                onTap: () => setState(() => v = o),
-
-                                child: Container(
-                                  margin: EdgeInsets.only(right: 20.w),
-                                  padding: EdgeInsets.symmetric(
-                                    vertical: 6.w,
-                                    horizontal: 6.w,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(12),
-                                    color:
-                                        v == o
-                                            ? AppColor.primary1
-                                            : AppColor.transparent,
-                                    border: Border.all(
-                                      color: AppColor.funnyLookingGrey,
-                                    ),
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      TextView(
-                                        text: o.dayOfWeek!
-                                            .capitalize()
-                                            .substring(0, 3),
-                                        textStyle: GoogleFonts.dmSans(
-                                          color:
-                                              v == o
-                                                  ? AppColor.white
-                                                  : AppColor.grey,
-                                          fontSize: 16.sp,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      TextView(
-                                        text: availDateForm(o.date ?? ''),
-                                        textStyle: GoogleFonts.dmSans(
-                                          color:
-                                              v == o
-                                                  ? AppColor.white
-                                                  : AppColor.grey,
-                                          fontSize: 24.sp,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                          (o) => GestureDetector(
+                            onTap: () => setState(() => v = o),
+                            child: Container(
+                              margin: EdgeInsets.only(right: 20.w),
+                              padding: EdgeInsets.symmetric(
+                                vertical: 6.w,
+                                horizontal: 6.w,
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: v == o
+                                    ? AppColor.primary1
+                                    : AppColor.transparent,
+                                border: Border.all(
+                                  color: AppColor.funnyLookingGrey,
                                 ),
                               ),
+                              child: Column(
+                                children: [
+                                  TextView(
+                                    text: o.dayOfWeek!
+                                        .capitalize()
+                                        .substring(0, 3),
+                                    textStyle: GoogleFonts.dmSans(
+                                      color: v == o
+                                          ? AppColor.white
+                                          : AppColor.grey,
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  TextView(
+                                    text: availDateForm(o.date ?? ''),
+                                    textStyle: GoogleFonts.dmSans(
+                                      color: v == o
+                                          ? AppColor.white
+                                          : AppColor.grey,
+                                      fontSize: 24.sp,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -469,15 +433,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     alignment: WrapAlignment.start,
                     children: [
                       if (model.getDocDetailResponseModel != null &&
-                          model
-                              .getDocDetailResponseModel!
-                              .original!
-                              .availableSlots!
-                              .isNotEmpty)
+                          model.getDocDetailResponseModel!.original!
+                              .availableSlots!.isNotEmpty)
                         if (v != null)
-                          ...model
-                              .getDocDetailResponseModel!
-                              .original!
+                          ...model.getDocDetailResponseModel!.original!
                               .availableSlots!
                               .where(
                                 (t) =>
@@ -486,14 +445,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               )
                               .map(
                                 (o) => GestureDetector(
-                                  onTap:
-                                      o.isBooked == true
-                                          ? () {}
-                                          : () {
-                                            setState(() {
-                                              t = o;
-                                            });
-                                          },
+                                  onTap: o.isBooked == true
+                                      ? () {}
+                                      : () {
+                                          setState(() {
+                                            t = o;
+                                          });
+                                        },
                                   child: Container(
                                     padding: EdgeInsets.symmetric(
                                       vertical: 5.4.w,
@@ -501,10 +459,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     width: 80.w,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(22),
-                                      color:
-                                          t == o
-                                              ? AppColor.primary1
-                                              : AppColor.transparent,
+                                      color: t == o
+                                          ? AppColor.primary1
+                                          : AppColor.transparent,
                                       border: Border.all(
                                         color: selectFadeTimeContainer(o),
                                       ),
@@ -523,49 +480,45 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ),
                               )
                         else
-                          ...model
-                              .getDocDetailResponseModel!
-                              .original!
+                          ...model.getDocDetailResponseModel!.original!
                               .availableSlots!
                               .map(
-                                (o) => GestureDetector(
-                                  onTap:
-                                      o.isBooked == true
-                                          ? () {}
-                                          : () {
-                                            setState(() {
-                                              t = o;
-                                            });
-                                          },
-                                  child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                      vertical: 5.4.w,
-                                      // horizontal: 14.w,
-                                    ),
-                                    width: 80.w,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(22),
-                                      color:
-                                          t == o
-                                              ? AppColor.primary1
-                                              : AppColor.transparent,
-                                      border: Border.all(
-                                        color: selectFadeTimeContainer(o),
-                                      ),
-                                    ),
-                                    child: Center(
-                                      child: TextView(
-                                        text: o.availableTime ?? '',
-                                        textStyle: GoogleFonts.dmSans(
-                                          color: selectFadeTimeText(o),
-                                          fontSize: 16.2.sp,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
+                            (o) => GestureDetector(
+                              onTap: o.isBooked == true
+                                  ? () {}
+                                  : () {
+                                      setState(() {
+                                        t = o;
+                                      });
+                                    },
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 5.4.w,
+                                  // horizontal: 14.w,
+                                ),
+                                width: 80.w,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(22),
+                                  color: t == o
+                                      ? AppColor.primary1
+                                      : AppColor.transparent,
+                                  border: Border.all(
+                                    color: selectFadeTimeContainer(o),
+                                  ),
+                                ),
+                                child: Center(
+                                  child: TextView(
+                                    text: o.availableTime ?? '',
+                                    textStyle: GoogleFonts.dmSans(
+                                      color: selectFadeTimeText(o),
+                                      fontSize: 16.2.sp,
+                                      fontWeight: FontWeight.w500,
                                     ),
                                   ),
                                 ),
                               ),
+                            ),
+                          ),
                     ],
                   ),
                 ),
@@ -580,14 +533,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           if (v != null && t != null) {
                             Navigator.of(context).push(
                               MaterialPageRoute(
-                                builder:
-                                    (context) => ConsultationScreen(
-                                      bookTyoe: 'book',
-                                      docId: widget.id,
-                                      slotId: t,
-                                      doctor:
-                                          '${model.getDocDetailResponseModel?.original?.firstName ?? ''} ${model.getDocDetailResponseModel?.original?.lastName ?? ''}',
-                                    ),
+                                builder: (context) => ConsultationScreen(
+                                  bookTyoe: 'book',
+                                  docId: widget.id,
+                                  slotId: t,
+                                  doctor:
+                                      '${model.getDocDetailResponseModel?.original?.firstName ?? ''} ${model.getDocDetailResponseModel?.original?.lastName ?? ''}',
+                                ),
                               ),
                             );
                           } else {
@@ -622,14 +574,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           if (v != null) {
                             Navigator.of(context).push(
                               MaterialPageRoute(
-                                builder:
-                                    (context) => ConsultationScreen(
-                                      bookTyoe: 'book-friend',
-                                      slotId: t,
-                                      docId: widget.id,
-                                      doctor:
-                                          '${model.getDocDetailResponseModel?.original?.firstName ?? ''} ${model.getDocDetailResponseModel?.original?.lastName ?? ''}',
-                                    ),
+                                builder: (context) => ConsultationScreen(
+                                  bookTyoe: 'book-friend',
+                                  slotId: t,
+                                  docId: widget.id,
+                                  doctor:
+                                      '${model.getDocDetailResponseModel?.original?.firstName ?? ''} ${model.getDocDetailResponseModel?.original?.lastName ?? ''}',
+                                ),
                               ),
                             );
                           } else {
@@ -650,7 +601,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             color: const Color.fromARGB(255, 181, 222, 204),
                           ),
                           child: TextView(
-                            text: 'Book for Someone else',
+                            text: 'Book for Someone',
                             textStyle: GoogleFonts.gabarito(
                               color: AppColor.darkindgrey,
                               fontSize: 14.0.sp,
