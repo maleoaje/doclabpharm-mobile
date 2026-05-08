@@ -10,6 +10,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   fl_downloader
   iris_method_channel
   permission_handler_windows
+  url_launcher_windows
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

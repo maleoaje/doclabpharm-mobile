@@ -27,9 +27,13 @@
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>NSCameraUsageDescription</key>
-		<string>Doclabpharm needs camera to capture and share photos, we need access to your device's camera to enable you upload image profile and products.</string>
+		<string>Doclabpharm needs camera access for video consultations with your doctor and to capture profile or product photos.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Doclabpharm allows you to select and upload photos, we need access to your photo library to enable you upload image profile and products.</string>
+		<string>Doclabpharm needs photo library access so you can upload profile pictures, prescriptions, and product images.</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>Doclabpharm needs microphone access for voice and video consultations with your doctor.</string>
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UILaunchStoryboardName</key>
@@ -41,19 +45,16 @@
 		<key>UISupportedInterfaceOrientations</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
-			<string>UIInterfaceOrientationLandscapeLeft</string>
-			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
 		<key>UISupportedInterfaceOrientations~ipad</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
 			<string>UIInterfaceOrientationPortraitUpsideDown</string>
-			<string>UIInterfaceOrientationLandscapeLeft</string>
-			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
-		<key>LSSupportsOpeningDocumentsInPlace</key>
-		<true/>
-		<key>UIFileSharingEnabled</key>
-		<true/>
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>remote-notification</string>
+			<string>audio</string>
+		</array>
 	</dict>
 </plist>

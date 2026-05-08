@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:doc_lab_pharm/ui/app_assets/app_color.dart';
 import '../../../app_assets/app_image.dart';
 import '../../../widget/text_form_widget.dart';
@@ -20,6 +21,13 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
   bool onTapCoro1 = false;
 
   bool onTapCoro2 = false;
+
+  Future<void> _openUrl(String url) async {
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -78,48 +86,54 @@ class _HelpAndSupportScreenState extends State<HelpAndSupportScreen> {
               ),
             ),
             SizedBox(height: 20.h),
-            Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(8.w),
-                  decoration: BoxDecoration(
-                    color: AppColor.greyIt.withOpacity(.5),
-                    shape: BoxShape.circle,
+            InkWell(
+              onTap: () => _openUrl('https://doclabpharm.com/privacy-policy'),
+              child: Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(8.w),
+                    decoration: BoxDecoration(
+                      color: AppColor.greyIt.withOpacity(.5),
+                      shape: BoxShape.circle,
+                    ),
+                    child: SvgPicture.asset(AppImage.document),
                   ),
-                  child: SvgPicture.asset(AppImage.document),
-                ),
-                SizedBox(width: 20.w),
-                TextView(
-                  text: 'Terms of service',
-                  textStyle: GoogleFonts.gabarito(
-                    color: AppColor.black,
-                    fontSize: 16.0.sp,
-                    fontWeight: FontWeight.w500,
+                  SizedBox(width: 20.w),
+                  TextView(
+                    text: 'Privacy Policy',
+                    textStyle: GoogleFonts.gabarito(
+                      color: AppColor.black,
+                      fontSize: 16.0.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             SizedBox(height: 20.h),
-            Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(8.w),
-                  decoration: BoxDecoration(
-                    color: AppColor.greyIt.withOpacity(.5),
-                    shape: BoxShape.circle,
+            InkWell(
+              onTap: () => _openUrl('https://doclabpharm.com'),
+              child: Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(8.w),
+                    decoration: BoxDecoration(
+                      color: AppColor.greyIt.withOpacity(.5),
+                      shape: BoxShape.circle,
+                    ),
+                    child: SvgPicture.asset(AppImage.pClip),
                   ),
-                  child: SvgPicture.asset(AppImage.pClip),
-                ),
-                SizedBox(width: 20.w),
-                TextView(
-                  text: 'Visit website',
-                  textStyle: GoogleFonts.gabarito(
-                    color: AppColor.black,
-                    fontSize: 16.0.sp,
-                    fontWeight: FontWeight.w500,
+                  SizedBox(width: 20.w),
+                  TextView(
+                    text: 'Visit website',
+                    textStyle: GoogleFonts.gabarito(
+                      color: AppColor.black,
+                      fontSize: 16.0.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             SizedBox(height: 20.h),
             Row(

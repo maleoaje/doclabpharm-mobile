@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:doc_lab_pharm/core/connect_end/model/care_giver_resiter_entity_model.dart';
 import 'package:doc_lab_pharm/core/connect_end/model/registration_entity_model.dart';
 import 'package:doc_lab_pharm/ui/app_assets/app_color.dart';
@@ -400,15 +401,30 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               ],
                             ),
                           ),
-                          RichText(
-                            text: TextSpan(
-                              text: 'Privacy Policy.',
-                              style: GoogleFonts.gabarito(
-                                color: AppColor.primary1,
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w500,
+                          GestureDetector(
+                            onTap: () async {
+                              final uri = Uri.parse(
+                                'https://doclabpharm.com/privacy-policy',
+                              );
+                              if (await canLaunchUrl(uri)) {
+                                await launchUrl(
+                                  uri,
+                                  mode: LaunchMode.externalApplication,
+                                );
+                              }
+                            },
+                            child: RichText(
+                              text: TextSpan(
+                                text: 'Privacy Policy.',
+                                style: GoogleFonts.gabarito(
+                                  color: AppColor.primary1,
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w500,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: AppColor.primary1,
+                                ),
+                                children: <TextSpan>[],
                               ),
-                              children: <TextSpan>[],
                             ),
                           ),
                         ],
