@@ -64,6 +64,9 @@ class AuthContractsImpl {
   Future<LoginResponseModel> login(LoginEntityModel loginEntity) async =>
       await _api.login(loginEntity);
 
+  Future<dynamic> delete({String? email,String? password}) async =>
+      await _api.delete(email:email,password: password);
+
   Future<dynamic> checkout(CheckoutEntityModel checkout) async =>
       await _api.checkout(checkout);
 

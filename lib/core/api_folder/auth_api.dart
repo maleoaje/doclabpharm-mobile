@@ -74,6 +74,21 @@ class AuthApi {
     }
   }
 
+  Future<dynamic> delete({String? email,String? password}) async {
+    try {
+      final response = await _service.call(
+        UrlConfig.delete,
+        RequestMethod.post,
+        data:{'email':email,'password':password},
+      );
+      logger.d(response.data);
+      return response.data;
+    } catch (e) {
+      logger.d("response:$e");
+      rethrow;
+    }
+  }
+
   Future<UpdateUserResponseModel> updateUser(
     UpdateUserEntityModel update,
   ) async {

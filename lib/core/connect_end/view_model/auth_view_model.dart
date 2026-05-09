@@ -516,6 +516,28 @@ class AuthViewModel extends BaseViewModel {
     notifyListeners();
   }
 
+  void deleteUserAccount(context, {String? email, String? password}) async {
+    try {
+      var v = await runBusyFuture(
+        repositoryImply.delete(email: email, password: password),
+        throwException: true,
+      );
+      if (v['status'] == 'success') {
+        await AppUtils.snackbar(
+          context,
+          message: v['message'],
+        );
+        navigate.clearStackAndShow(Routes.loginScreen);
+      }
+    } catch (e) {
+      _isLoading = false;
+      logger.d(e);
+      Navigator.pop(context);
+      AppUtils.snackbar(context, message: e.toString(), error: true);
+    }
+    notifyListeners();
+  }
+
   void forgotPassword(
     context, {
     ForgotPasswordEntityModel? forgotPassword,
