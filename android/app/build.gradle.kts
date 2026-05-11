@@ -1,51 +1,64 @@
+// 1️⃣ Imports must be at the very top
+import java.util.Properties
+import java.io.FileInputStream
+
+// 2️⃣ Load keystore properties
+val keystoreProperties = Properties()
+val keystoreFile = rootProject.file("key.properties")
+if (keystoreFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystoreFile))
+} else {
+    println("❌ key.properties not found! Release signing will fail.")
+}
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
     id("com.google.gms.google-services")
 }
 
 android {
     namespace = "com.doclabpharm"
-    compileSdk = 35
+    compileSdk = 36
     ndkVersion = "27.0.12077973"
 
+    defaultConfig {
+        applicationId = "com.doclabpharm"
+        minSdk = 24
+        targetSdk = 35
+        versionCode = 10
+        versionName = "1.1.1"
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
-        coreLibraryDesugaringEnabled = true
+        isCoreLibraryDesugaringEnabled = true
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+        jvmTarget = "11"
     }
 
-    defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.doclabpharm"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = 24  // Required by ed_screen_recorder!
-        targetSdk = 35
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
+    // ✅ Signing configuration using keystoreProperties
+    signingConfigs {
+        create("release") {
+            storeFile = file(keystoreProperties["storeFile"] as String)
+            storePassword = keystoreProperties["storePassword"] as String
+            keyAlias = keystoreProperties["keyAlias"] as String
+            keyPassword = keystoreProperties["keyPassword"] as String
+        }
     }
 
     buildTypes {
-        debug {
-            // ✅ For debug, NEVER shrink
-            minifyEnabled = false
-            shrinkResources = false // must be false if minify is false
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
-        release {
-            // ✅ For release, both true or both false
-            minifyEnabled = true
-            shrinkResources = true
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+        getByName("debug") {
+            isDebuggable = true
         }
     }
 }
@@ -55,19 +68,10 @@ flutter {
 }
 
 dependencies {
-  coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
-  implementation("org.jetbrains.kotlin:kotlin-stdlib")
-  // Import the Firebase BoM
-  implementation(platform("com.google.firebase:firebase-bom:33.15.0"))
-
-
-  // TODO: Add the dependencies for Firebase products you want to use
-  // When using the BoM, don't specify versions in Firebase dependencies
-  implementation("com.google.firebase:firebase-analytics")
-
-
-  // Add the dependencies for any other desired Firebase products
-  // https://firebase.google.com/docs/android/setup#available-libraries
-  implementation("com.github.HBiSoft:HBRecorder:3.0.1")
-  implementation("androidx.appcompat:appcompat:1.4.1")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib")
+    implementation(platform("com.google.firebase:firebase-bom:33.15.0"))
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.github.HBiSoft:HBRecorder:3.0.1")
+    implementation("androidx.appcompat:appcompat:1.4.1")
 }

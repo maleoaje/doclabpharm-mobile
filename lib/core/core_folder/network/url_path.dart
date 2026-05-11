@@ -58,6 +58,7 @@ class UrlConfig {
   static const String lab_tech_recent_appointment =
       'lab-technician/recent_appointment';
   static const String login = 'login';
+  static const String delete = 'myuser/account/delete';
   static const String user = 'user';
   static const String user_detail = 'user/details';
   static const String user_appointments = 'user/appointment';

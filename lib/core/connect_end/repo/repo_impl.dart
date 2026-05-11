@@ -75,6 +75,11 @@ class AuthRepoImpl {
     return response;
   }
 
+  Future<dynamic> delete({String? email,String? password}) async {
+    final response = await _contract.delete(email: email,password: password);
+    return response;
+  }
+
   Future<dynamic> checkout(CheckoutEntityModel checkout) async {
     final response = await _contract.checkout(checkout);
     return response;

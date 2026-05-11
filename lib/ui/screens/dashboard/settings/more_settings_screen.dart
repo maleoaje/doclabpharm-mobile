@@ -1,3 +1,5 @@
+import 'package:doc_lab_pharm/core/core_folder/app/app.router.dart';
+import 'package:doc_lab_pharm/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -181,6 +183,15 @@ class MoreSettingsScreen extends StatelessWidget {
                 //         ),
                 //       ),
                 // ),
+                SizedBox(height: 20.h),
+                moreContainerWidget(
+                  image: AppImage.delete,
+                  borderColor: AppColor.red,
+                  color: AppColor.red,
+                  text: 'Delete Account',
+                  onTap:
+                      () =>navigate.navigateTo(Routes.deleteScreen)
+                ),
                 SizedBox(height: 40.h),
                 moreContainerWidget(
                   image: AppImage.help,

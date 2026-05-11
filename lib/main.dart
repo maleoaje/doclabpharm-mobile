@@ -47,19 +47,18 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ScreenUtilInit(
       designSize: const Size(390, 844),
-      builder:
-          (BuildContext context, Widget? child) => MaterialApp(
-            title: 'Flutter Demo',
-            theme: ThemeData(
-              colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
-            ),
-            debugShowCheckedModeBanner: false,
-            initialRoute: AppRoutes().returnAppRoutes(
-              SharedPreferencesService.instance.usersData['userType'],
-            ),
-            navigatorKey: StackedService.navigatorKey,
-            onGenerateRoute: StackedRouter().onGenerateRoute,
-          ),
+      builder: (BuildContext context, Widget? child) => MaterialApp(
+        title: 'Flutter Demo',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
+        ),
+        debugShowCheckedModeBanner: false,
+        initialRoute: AppRoutes().returnAppRoutes(
+          SharedPreferencesService.instance.usersData['userType'],
+        ),
+        navigatorKey: StackedService.navigatorKey,
+        onGenerateRoute: StackedRouter().onGenerateRoute,
+      ),
     );
   }
 }

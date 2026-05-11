@@ -57,6 +57,7 @@ class AppImage {
   static const String document = 'assets/svg/document.svg';
   static const String more_circle = 'assets/svg/more_circle.svg';
   static const String filter = 'assets/svg/filter.svg';
+  static const String delete = 'assets/svg/delete.svg';
   static const String help = 'assets/svg/help.svg';
   static const String history = 'assets/svg/history.svg';
   static const String pharm = 'assets/svg/pharm.svg';

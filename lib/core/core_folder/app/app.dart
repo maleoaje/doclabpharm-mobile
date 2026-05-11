@@ -1,6 +1,7 @@
 import 'package:stacked/stacked_annotations.dart';
 import 'package:stacked_services/stacked_services.dart';
 import '../../../ui/onboarding/first_onboarding_screen.dart';
+import '../../../ui/screens/authentication/delete_screen.dart';
 import '../../../ui/screens/authentication/login_screen.dart';
 import '../../../ui/screens/authentication/verification_screen_forgot_password.dart';
 import '../../../ui/screens/dashboard/appointment/prescription_detail_screen.dart';
@@ -64,6 +65,7 @@ import '../network/network_service.dart';
     MaterialRoute(page: VidCallLookScreen),
     MaterialRoute(page: JoinVideoChatScreen),
     MaterialRoute(page: JoinDoctorVideoChatScreen),
+    MaterialRoute(page: DeleteScreen),
   ],
   dependencies: [
     LazySingleton(classType: NavigationService),

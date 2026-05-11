@@ -151,10 +151,10 @@ class LabTechViewModel extends BaseViewModel {
       _sendMessageResponseModel;
 
   GetLabTexhAllPatientsResponseModelList?
-  _getLabTechAllPatientsResponseModelList;
-  GetLabTexhAllPatientsResponseModelList?
-  get getLabTechAllPatientsResponseModelList =>
       _getLabTechAllPatientsResponseModelList;
+  GetLabTexhAllPatientsResponseModelList?
+      get getLabTechAllPatientsResponseModelList =>
+          _getLabTechAllPatientsResponseModelList;
 
   GetLabTechStaResponseModel? _getLabTechStaResponseModel;
   GetLabTechStaResponseModel? get getLabTechStaResponseModel =>
@@ -210,42 +210,41 @@ class LabTechViewModel extends BaseViewModel {
   ScrollController scrollController1 = ScrollController();
 
   loadingDialog(context) => showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: TextView(
-          text: 'Please wait..',
-          textAlign: TextAlign.center,
-          textStyle: GoogleFonts.gabarito(
-            color: AppColor.primary1,
-
-            fontSize: 20.2.sp,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            children: [
-              SizedBox(height: 20.h),
-              SpinKitPouringHourGlassRefined(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: TextView(
+              text: 'Please wait..',
+              textAlign: TextAlign.center,
+              textStyle: GoogleFonts.gabarito(
                 color: AppColor.primary1,
-                size: 50.sp,
+                fontSize: 20.2.sp,
+                fontWeight: FontWeight.w400,
               ),
-              SizedBox(height: 40.h),
-              TextView(
-                text: 'Loading...!',
-                textStyle: GoogleFonts.gabarito(
-                  color: AppColor.primary1,
-                  fontSize: 17.2.sp,
-                  fontWeight: FontWeight.w400,
-                ),
+            ),
+            content: SingleChildScrollView(
+              child: Column(
+                children: [
+                  SizedBox(height: 20.h),
+                  SpinKitPouringHourGlassRefined(
+                    color: AppColor.primary1,
+                    size: 50.sp,
+                  ),
+                  SizedBox(height: 40.h),
+                  TextView(
+                    text: 'Loading...!',
+                    textStyle: GoogleFonts.gabarito(
+                      color: AppColor.primary1,
+                      fontSize: 17.2.sp,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       );
-    },
-  );
 
   formartFileImage(File? imageFile) {
     if (imageFile == null) return;
@@ -522,9 +521,8 @@ class LabTechViewModel extends BaseViewModel {
       getListOfScheduledAppointmentModelList.clear();
 
       List<LabTechRecentAppointmentModel>? appointmentList = [];
-      for (var element
-          in _labTechMostRecentAppointmentModel!
-              .labTechRecentAppointmentModelList!) {
+      for (var element in _labTechMostRecentAppointmentModel!
+          .labTechRecentAppointmentModelList!) {
         appointmentList.add(element);
         notifyListeners();
       }
@@ -862,17 +860,15 @@ class LabTechViewModel extends BaseViewModel {
                           await model.getDiagnosisById(context, id: id);
                           serviceNameTextController.text =
                               model.getSingleDiaResponseModel?.name ?? '';
-                          servicePriceTextController.text =
-                              model.getSingleDiaResponseModel?.price
+                          servicePriceTextController.text = model
+                                  .getSingleDiaResponseModel?.price
                                   .toString() ??
                               '';
                           description.text =
                               model.getSingleDiaResponseModel?.details ?? '';
                           turnaround.text =
                               model.getSingleDiaResponseModel?.turnaround ?? '';
-                          category.text =
-                              model
-                                  .getSingleDiaResponseModel
+                          category.text = model.getSingleDiaResponseModel
                                   ?.diagnosisCategoryId
                                   .toString() ??
                               '';
@@ -916,10 +912,9 @@ class LabTechViewModel extends BaseViewModel {
                               ),
                               SizedBox(height: 16.0.h),
                               TextView(
-                                text:
-                                    id == null
-                                        ? 'Add Diagnosis Service'
-                                        : 'Edit Diagnosis Service',
+                                text: id == null
+                                    ? 'Add Diagnosis Service'
+                                    : 'Edit Diagnosis Service',
                                 textStyle: TextStyle(
                                   color: AppColor.darkindgrey,
                                   fontSize: 22.0.sp,
@@ -1009,11 +1004,9 @@ class LabTechViewModel extends BaseViewModel {
                                 suffixWidget: Padding(
                                   padding: EdgeInsets.all(9.2.w),
                                   child: GestureDetector(
-                                    onTap:
-                                        update == true
-                                            ? () {}
-                                            : () =>
-                                                serviceCategoryDialog(context),
+                                    onTap: update == true
+                                        ? () {}
+                                        : () => serviceCategoryDialog(context),
                                     child: Icon(
                                       Icons.arrow_drop_down,
                                       size: 20.sp,
@@ -1038,10 +1031,9 @@ class LabTechViewModel extends BaseViewModel {
                                 suffixWidget: Padding(
                                   padding: EdgeInsets.all(9.2.w),
                                   child: GestureDetector(
-                                    onTap:
-                                        update == true
-                                            ? () {}
-                                            : () => groupTypeDialog(context),
+                                    onTap: update == true
+                                        ? () {}
+                                        : () => groupTypeDialog(context),
                                     child: Icon(
                                       Icons.arrow_drop_down,
                                       size: 20.sp,
@@ -1050,7 +1042,6 @@ class LabTechViewModel extends BaseViewModel {
                                 ),
                               ),
                               SizedBox(height: 20.h),
-
                               Container(
                                 padding: EdgeInsets.symmetric(
                                   vertical: 6.w,
@@ -1101,13 +1092,12 @@ class LabTechViewModel extends BaseViewModel {
                                         setState(() {});
                                       },
                                       activeTrackColor: AppColor.primary1,
-                                      activeColor: AppColor.white,
+                                      activeThumbColor: AppColor.white,
                                     ),
                                   ],
                                 ),
                               ),
                               SizedBox(height: 32.0.h),
-
                               GestureDetector(
                                 onTap: () async {
                                   if (diaFormKey.currentState!.validate()) {
@@ -1116,9 +1106,8 @@ class LabTechViewModel extends BaseViewModel {
                                         context,
                                         id: id,
                                         update: AddDiagnosisEntityModel(
-                                          name:
-                                              serviceNameTextController.text
-                                                  .trim(),
+                                          name: serviceNameTextController.text
+                                              .trim(),
                                           price: int.parse(
                                             servicePriceTextController.text
                                                 .trim(),
@@ -1130,11 +1119,9 @@ class LabTechViewModel extends BaseViewModel {
                                           ),
                                           groupType:
                                               groupController.text.trim(),
-
-                                          status:
-                                              isSwitched == true
-                                                  ? 'active'
-                                                  : 'inactive',
+                                          status: isSwitched == true
+                                              ? 'active'
+                                              : 'inactive',
                                         ),
                                       );
 
@@ -1144,9 +1131,8 @@ class LabTechViewModel extends BaseViewModel {
                                       await model.addLabTechDiagnosis(
                                         context,
                                         add: AddDiagnosisEntityModel(
-                                          name:
-                                              serviceNameTextController.text
-                                                  .trim(),
+                                          name: serviceNameTextController.text
+                                              .trim(),
                                           price: int.parse(
                                             servicePriceTextController.text
                                                 .trim(),
@@ -1157,11 +1143,9 @@ class LabTechViewModel extends BaseViewModel {
                                               labTechCategory?.id,
                                           groupType:
                                               groupController.text.trim(),
-
-                                          status:
-                                              isSwitched == true
-                                                  ? 'active'
-                                                  : 'inactive',
+                                          status: isSwitched == true
+                                              ? 'active'
+                                              : 'inactive',
                                         ),
                                       );
 
@@ -1172,37 +1156,31 @@ class LabTechViewModel extends BaseViewModel {
                                 },
                                 child: Container(
                                   alignment: Alignment.center,
-
-                                  padding:
-                                      isTablet
-                                          ? EdgeInsets.all(6.w)
-                                          : EdgeInsets.all(12.w),
-
+                                  padding: isTablet
+                                      ? EdgeInsets.all(6.w)
+                                      : EdgeInsets.all(12.w),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(10),
                                     color: AppColor.primary1,
                                   ),
                                   width: double.infinity,
-                                  child:
-                                      model.isLoading
-                                          ? SpinKitCircle(
+                                  child: model.isLoading
+                                      ? SpinKitCircle(
+                                          color: AppColor.white,
+                                          size: 30.sp,
+                                        )
+                                      : TextView(
+                                          text: id == null
+                                              ? 'Add New Service'
+                                              : 'Update Service',
+                                          textStyle: GoogleFonts.gabarito(
                                             color: AppColor.white,
-                                            size: 30.sp,
-                                          )
-                                          : TextView(
-                                            text:
-                                                id == null
-                                                    ? 'Add New Service'
-                                                    : 'Update Service',
-                                            textStyle: GoogleFonts.gabarito(
-                                              color: AppColor.white,
-                                              fontSize: 18.0.sp,
-                                              fontWeight: FontWeight.w600,
-                                            ),
+                                            fontSize: 18.0.sp,
+                                            fontWeight: FontWeight.w600,
                                           ),
+                                        ),
                                 ),
                               ),
-
                               SizedBox(height: 20.h),
                             ],
                           ),
@@ -1220,116 +1198,111 @@ class LabTechViewModel extends BaseViewModel {
   }
 
   void deleteProductMedDialogBox(context, {String? id}) => showDialog(
-    context: context,
-    builder: (_) {
-      return ViewModelBuilder<LabTechViewModel>.reactive(
-        viewModelBuilder: () => LabTechViewModel(),
-        onViewModelReady: (model) {},
-        disposeViewModel: false,
-        builder: (_, LabTechViewModel model, __) {
-          return AlertDialog(
-            title: TextView(
-              text: 'Delete Diagnosis',
-              textStyle: GoogleFonts.dmSans(
-                color: AppColor.fineRed,
-                fontSize: 20.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            content: TextView(
-              text:
-                  'Do you want to delete this diagnosis service? Clicking OK will permanently delete it.',
-              textStyle: GoogleFonts.dmSans(
-                color: AppColor.black,
-                fontSize: 15.0.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            actions:
-                model.isLoading
+        context: context,
+        builder: (_) {
+          return ViewModelBuilder<LabTechViewModel>.reactive(
+            viewModelBuilder: () => LabTechViewModel(),
+            onViewModelReady: (model) {},
+            disposeViewModel: false,
+            builder: (_, LabTechViewModel model, __) {
+              return AlertDialog(
+                title: TextView(
+                  text: 'Delete Diagnosis',
+                  textStyle: GoogleFonts.dmSans(
+                    color: AppColor.fineRed,
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                content: TextView(
+                  text:
+                      'Do you want to delete this diagnosis service? Clicking OK will permanently delete it.',
+                  textStyle: GoogleFonts.dmSans(
+                    color: AppColor.black,
+                    fontSize: 15.0.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                actions: model.isLoading
                     ? [SpinKitCircle(color: AppColor.primary1, size: 34.sp)]
                     : [
-                      TextButton(
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                        },
-                        child: TextView(
-                          text: 'Cancel',
-                          textStyle: GoogleFonts.dmSans(
-                            color: AppColor.fineRed,
-                            fontSize: 16.20.sp,
-                            fontWeight: FontWeight.w500,
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: TextView(
+                            text: 'Cancel',
+                            textStyle: GoogleFonts.dmSans(
+                              color: AppColor.fineRed,
+                              fontSize: 16.20.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
-                      ),
-                      TextButton(
-                        onPressed: () async {
-                          await model.deleteLabTechDiagnosis(context, id: id);
+                        TextButton(
+                          onPressed: () async {
+                            await model.deleteLabTechDiagnosis(context, id: id);
 
-                          getAllDiagnosis(context);
-                          model.notifyListeners();
-                        },
-                        child: TextView(
-                          text: 'OK',
-                          textStyle: GoogleFonts.dmSans(
-                            color: AppColor.green,
-                            fontSize: 16.20.sp,
-                            fontWeight: FontWeight.w500,
+                            getAllDiagnosis(context);
+                            model.notifyListeners();
+                          },
+                          child: TextView(
+                            text: 'OK',
+                            textStyle: GoogleFonts.dmSans(
+                              color: AppColor.green,
+                              fontSize: 16.20.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+              );
+            },
           );
         },
       );
-    },
-  );
 
   serviceCategoryDialog(context) => showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: TextView(
-          text: 'All Categories',
-          textAlign: TextAlign.center,
-          textStyle: GoogleFonts.gabarito(
-            color: const Color.fromARGB(255, 48, 74, 62),
-
-            fontSize: 20.2.sp,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-        content: ViewModelBuilder<LabTechViewModel>.reactive(
-          viewModelBuilder: () => LabTechViewModel(),
-          onViewModelReady: (model) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              model.getAllLabTechCategory(context);
-            });
-          },
-          disposeViewModel: false,
-          builder: (_, LabTechViewModel model, __) {
-            return SingleChildScrollView(
-              child: Column(
-                children: [
-                  if (model.isLoading)
-                    Padding(
-                      padding: EdgeInsets.only(top: 10.w),
-                      child: Center(
-                        child: SpinKitCircle(
-                          color: AppColor.primary1,
-                          size: 34.sp,
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: TextView(
+              text: 'All Categories',
+              textAlign: TextAlign.center,
+              textStyle: GoogleFonts.gabarito(
+                color: const Color.fromARGB(255, 48, 74, 62),
+                fontSize: 20.2.sp,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+            content: ViewModelBuilder<LabTechViewModel>.reactive(
+              viewModelBuilder: () => LabTechViewModel(),
+              onViewModelReady: (model) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  model.getAllLabTechCategory(context);
+                });
+              },
+              disposeViewModel: false,
+              builder: (_, LabTechViewModel model, __) {
+                return SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      if (model.isLoading)
+                        Padding(
+                          padding: EdgeInsets.only(top: 10.w),
+                          child: Center(
+                            child: SpinKitCircle(
+                              color: AppColor.primary1,
+                              size: 34.sp,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  if (model.labTechCategoryListResponseModel != null &&
-                      model
-                          .labTechCategoryListResponseModel!
-                          .labTechCategoryListResponseModelList!
-                          .isNotEmpty)
-                    ...model
-                        .labTechCategoryListResponseModel!
-                        .labTechCategoryListResponseModelList!
-                        .map(
+                      if (model.labTechCategoryListResponseModel != null &&
+                          model.labTechCategoryListResponseModel!
+                              .labTechCategoryListResponseModelList!.isNotEmpty)
+                        ...model.labTechCategoryListResponseModel!
+                            .labTechCategoryListResponseModelList!
+                            .map(
                           (o) => Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -1360,68 +1333,67 @@ class LabTechViewModel extends BaseViewModel {
                             ],
                           ),
                         ),
-                ],
-              ),
-            );
-          },
-        ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          );
+        },
       );
-    },
-  );
 
   groupTypeDialog(context) => showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return AlertDialog(
-        title: TextView(
-          text: 'Select Group Type',
-          textAlign: TextAlign.center,
-          textStyle: GoogleFonts.gabarito(
-            color: const Color.fromARGB(255, 48, 74, 62),
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: TextView(
+              text: 'Select Group Type',
+              textAlign: TextAlign.center,
+              textStyle: GoogleFonts.gabarito(
+                color: const Color.fromARGB(255, 48, 74, 62),
+                fontSize: 20.2.sp,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+            content: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ...listGroup.map(
+                    (o) => Column(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            groupController.text = o;
 
-            fontSize: 20.2.sp,
-            fontWeight: FontWeight.w400,
-          ),
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ...listGroup.map(
-                (o) => Column(
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        groupController.text = o;
-
-                        Navigator.pop(context);
-                        notifyListeners();
-                      },
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: TextView(
-                          text: o,
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.black,
-                            fontSize: 16.2.sp,
-                            fontWeight: FontWeight.w400,
+                            Navigator.pop(context);
+                            notifyListeners();
+                          },
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: TextView(
+                              text: o,
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.black,
+                                fontSize: 16.2.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
                           ),
                         ),
-                      ),
+                        Divider(
+                          color: const Color.fromARGB(255, 48, 74, 62),
+                          thickness: 1,
+                        ),
+                      ],
                     ),
-                    Divider(
-                      color: const Color.fromARGB(255, 48, 74, 62),
-                      thickness: 1,
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       );
-    },
-  );
 
   void clearLabServiceController() {
     serviceNameTextController.clear();
@@ -1484,10 +1456,9 @@ class LabTechViewModel extends BaseViewModel {
                             ),
                             SizedBox(height: 16.0.h),
                             TextView(
-                              text:
-                                  !model.onEditCate
-                                      ? 'Add Categories'
-                                      : 'Update Category',
+                              text: !model.onEditCate
+                                  ? 'Add Categories'
+                                  : 'Update Category',
                               textStyle: TextStyle(
                                 color: AppColor.black,
                                 fontSize: 20.sp,
@@ -1509,183 +1480,170 @@ class LabTechViewModel extends BaseViewModel {
                               validator: AppValidator.validateString(),
                             ),
                             SizedBox(height: 20.h),
-
                             if (model.labTechCategoryListResponseModel !=
                                     null &&
                                 model
                                     .labTechCategoryListResponseModel!
                                     .labTechCategoryListResponseModelList!
                                     .isNotEmpty)
-                              ...model
-                                  .labTechCategoryListResponseModel!
+                              ...model.labTechCategoryListResponseModel!
                                   .labTechCategoryListResponseModelList!
                                   .map(
-                                    (i) => Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                (i) => Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
+                                        SizedBox(
+                                          width: 250.w,
+                                          child: TextView(
+                                            text: i.name ?? '',
+                                            maxLines: 1,
+                                            textOverflow: TextOverflow.ellipsis,
+                                            textStyle: TextStyle(
+                                              color: AppColor.black,
+                                              fontSize: 16.sp,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+                                        ),
                                         Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
                                           children: [
-                                            SizedBox(
-                                              width: 250.w,
-                                              child: TextView(
-                                                text: i.name ?? '',
-                                                maxLines: 1,
-                                                textOverflow:
-                                                    TextOverflow.ellipsis,
-                                                textStyle: TextStyle(
-                                                  color: AppColor.black,
-                                                  fontSize: 16.sp,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
+                                            GestureDetector(
+                                              onTap: () {
+                                                model.onEditCate = true;
+                                                onEditGetLabCategories = i;
+                                                model.addLabCategoriesTextController
+                                                        .text =
+                                                    onEditGetLabCategories!
+                                                        .name!;
+                                                model.notifyListeners();
+                                              },
+                                              child: SvgPicture.asset(
+                                                AppImage.edit,
+                                                width: 20.w,
+                                                height: 20.h,
+                                                color: AppColor.black,
                                               ),
                                             ),
-                                            Row(
-                                              children: [
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    model.onEditCate = true;
-                                                    onEditGetLabCategories = i;
-                                                    model
-                                                            .addLabCategoriesTextController
-                                                            .text =
-                                                        onEditGetLabCategories!
-                                                            .name!;
-                                                    model.notifyListeners();
-                                                  },
-                                                  child: SvgPicture.asset(
-                                                    AppImage.edit,
-                                                    width: 20.w,
-                                                    height: 20.h,
-                                                    color: AppColor.black,
-                                                  ),
-                                                ),
-                                                SizedBox(width: 10.w),
-                                                IconButton(
-                                                  onPressed: () {
-                                                    model
-                                                        .deleteServiceCategoryDialogBox(
-                                                          context,
-                                                          serviceId:
-                                                              i.id.toString(),
-                                                        );
-                                                    model.notifyListeners();
-                                                  },
-                                                  icon: Icon(
-                                                    Icons
-                                                        .remove_circle_outline_outlined,
-                                                    color: AppColor.fineRed,
-                                                    size: 22.sp,
-                                                  ),
-                                                ),
-                                              ],
+                                            SizedBox(width: 10.w),
+                                            IconButton(
+                                              onPressed: () {
+                                                model
+                                                    .deleteServiceCategoryDialogBox(
+                                                  context,
+                                                  serviceId: i.id.toString(),
+                                                );
+                                                model.notifyListeners();
+                                              },
+                                              icon: Icon(
+                                                Icons
+                                                    .remove_circle_outline_outlined,
+                                                color: AppColor.fineRed,
+                                                size: 22.sp,
+                                              ),
                                             ),
                                           ],
                                         ),
-                                        Divider(
-                                          color: AppColor.greyIt.withOpacity(
-                                            .2,
-                                          ),
-                                        ),
-                                        SizedBox(height: 2.h),
                                       ],
                                     ),
-                                  ),
-
+                                    Divider(
+                                      color: AppColor.greyIt.withOpacity(
+                                        .2,
+                                      ),
+                                    ),
+                                    SizedBox(height: 2.h),
+                                  ],
+                                ),
+                              ),
                             SizedBox(height: 35.0.h),
                             !model.isLoading
                                 ? Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    GestureDetector(
-                                      onTap: () => Navigator.pop(context),
-                                      child: Container(
-                                        padding:
-                                            isTablet
-                                                ? EdgeInsets.all(12.0.w)
-                                                : EdgeInsets.all(20.0.w),
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            10,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () => Navigator.pop(context),
+                                        child: Container(
+                                          padding: isTablet
+                                              ? EdgeInsets.all(12.0.w)
+                                              : EdgeInsets.all(20.0.w),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                            color: const Color.fromARGB(
+                                              255,
+                                              208,
+                                              234,
+                                              222,
+                                            ),
                                           ),
-                                          color: const Color.fromARGB(
-                                            255,
-                                            208,
-                                            234,
-                                            222,
-                                          ),
-                                        ),
-                                        width: 140.w,
-                                        alignment: Alignment.center,
-                                        child: TextView(
-                                          text: 'Cancel',
-                                          textStyle: GoogleFonts.gabarito(
-                                            color: AppColor.primary1,
-                                            fontSize: 18.0.sp,
-                                            fontWeight: FontWeight.w600,
+                                          width: 140.w,
+                                          alignment: Alignment.center,
+                                          child: TextView(
+                                            text: 'Cancel',
+                                            textStyle: GoogleFonts.gabarito(
+                                              color: AppColor.primary1,
+                                              fontSize: 18.0.sp,
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    GestureDetector(
-                                      onTap: () {
-                                        !model.onEditCate
-                                            ? model.addLabTechCategory(
-                                              context,
-                                              nameCategory:
-                                                  model
+                                      GestureDetector(
+                                        onTap: () {
+                                          !model.onEditCate
+                                              ? model.addLabTechCategory(
+                                                  context,
+                                                  nameCategory: model
                                                       .addLabCategoriesTextController
                                                       .text
                                                       .trim(),
-                                            )
-                                            : model.updateLabTechCategory(
-                                              context,
-                                              nameCategory:
-                                                  model
+                                                )
+                                              : model.updateLabTechCategory(
+                                                  context,
+                                                  nameCategory: model
                                                       .addLabCategoriesTextController
                                                       .text
                                                       .trim(),
-                                              id:
-                                                  onEditGetLabCategories?.id
+                                                  id: onEditGetLabCategories?.id
                                                       .toString(),
-                                            );
+                                                );
 
-                                        model.notifyListeners();
-                                      },
-                                      child: Container(
-                                        alignment: Alignment.center,
-                                        padding:
-                                            isTablet
-                                                ? EdgeInsets.all(10.w)
-                                                : EdgeInsets.all(20.w),
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            10,
+                                          model.notifyListeners();
+                                        },
+                                        child: Container(
+                                          alignment: Alignment.center,
+                                          padding: isTablet
+                                              ? EdgeInsets.all(10.w)
+                                              : EdgeInsets.all(20.w),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                            color: AppColor.primary1,
                                           ),
-                                          color: AppColor.primary1,
-                                        ),
-                                        child: TextView(
-                                          text:
-                                              !model.onEditCate
-                                                  ? 'Add Category'
-                                                  : 'Update Category',
-                                          textStyle: GoogleFonts.gabarito(
-                                            color: AppColor.white,
-                                            fontSize: 18.0.sp,
-                                            fontWeight: FontWeight.w600,
+                                          child: TextView(
+                                            text: !model.onEditCate
+                                                ? 'Add Category'
+                                                : 'Update Category',
+                                            textStyle: GoogleFonts.gabarito(
+                                              color: AppColor.white,
+                                              fontSize: 18.0.sp,
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                )
+                                    ],
+                                  )
                                 : SpinKitCircle(
-                                  color: AppColor.primary1,
-                                  size: 34.sp,
-                                ),
+                                    color: AppColor.primary1,
+                                    size: 34.sp,
+                                  ),
                           ],
                         ),
                       );
@@ -1701,192 +1659,193 @@ class LabTechViewModel extends BaseViewModel {
   }
 
   void cancelAppointmentDialogBox(context, {String? id}) => showDialog(
-    context: context,
-    builder: (context) {
-      return ViewModelBuilder<LabTechViewModel>.reactive(
-        viewModelBuilder: () => LabTechViewModel(),
-        onViewModelReady: (model) {},
-        disposeViewModel: false,
-        onDispose: (viewModel) {
-          reasonController.clear();
-        },
-        builder: (_, LabTechViewModel model, __) {
-          return Dialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-            insetPadding: EdgeInsets.symmetric(
-              horizontal: 20.w,
-            ), // Adjust margin here
-            child: Container(
-              width: MediaQuery.of(context).size.width * 0.9, // 90% of screen
-              padding: EdgeInsets.all(16.w),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TextView(
-                    text: 'Cancel Appointment',
-                    textStyle: GoogleFonts.dmSans(
-                      color: AppColor.fineRed,
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(height: 16.h),
-                  SizedBox(
-                    height: 200.h,
-                    child: Form(
-                      key: formKey,
-                      child: TextFormWidget(
-                        label: 'Reason for cancelling appointment',
-                        border: 10,
-                        isFilled: true,
-                        maxline: 4,
-                        alignLabelWithHint: true,
-                        fillColor: AppColor.transparent,
-
-                        controller: reasonController,
-                        validator: AppValidator.validateString(),
+        context: context,
+        builder: (context) {
+          return ViewModelBuilder<LabTechViewModel>.reactive(
+            viewModelBuilder: () => LabTechViewModel(),
+            onViewModelReady: (model) {},
+            disposeViewModel: false,
+            onDispose: (viewModel) {
+              reasonController.clear();
+            },
+            builder: (_, LabTechViewModel model, __) {
+              return Dialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                insetPadding: EdgeInsets.symmetric(
+                  horizontal: 20.w,
+                ), // Adjust margin here
+                child: Container(
+                  width:
+                      MediaQuery.of(context).size.width * 0.9, // 90% of screen
+                  padding: EdgeInsets.all(16.w),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextView(
+                        text: 'Cancel Appointment',
+                        textStyle: GoogleFonts.dmSans(
+                          color: AppColor.fineRed,
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
-                  ),
-                  SizedBox(height: 16.h),
-                  model.isLoading
-                      ? SpinKitCircle(color: AppColor.grey1, size: 30.sp)
-                      : Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          TextButton(
-                            onPressed: () {
-                              reasonController.clear();
-                              Navigator.of(context).pop();
-                            },
-                            child: TextView(
-                              text: 'Cancel',
-                              textStyle: GoogleFonts.dmSans(
-                                color: AppColor.fineRed,
-                                fontSize: 16.20.sp,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                      SizedBox(height: 16.h),
+                      SizedBox(
+                        height: 200.h,
+                        child: Form(
+                          key: formKey,
+                          child: TextFormWidget(
+                            label: 'Reason for cancelling appointment',
+                            border: 10,
+                            isFilled: true,
+                            maxline: 4,
+                            alignLabelWithHint: true,
+                            fillColor: AppColor.transparent,
+                            controller: reasonController,
+                            validator: AppValidator.validateString(),
                           ),
-                          TextButton(
-                            onPressed: () {
-                              if (formKey.currentState!.validate()) {
-                                model.updateOrderStatus(
-                                  context,
-                                  id: id,
-                                  update: UpdateStatusReasonEntityModel(
-                                    reason: reasonController.text,
-                                    status: 'cancelled',
+                        ),
+                      ),
+                      SizedBox(height: 16.h),
+                      model.isLoading
+                          ? SpinKitCircle(color: AppColor.grey1, size: 30.sp)
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                TextButton(
+                                  onPressed: () {
+                                    reasonController.clear();
+                                    Navigator.of(context).pop();
+                                  },
+                                  child: TextView(
+                                    text: 'Cancel',
+                                    textStyle: GoogleFonts.dmSans(
+                                      color: AppColor.fineRed,
+                                      fontSize: 16.20.sp,
+                                      fontWeight: FontWeight.w500,
+                                    ),
                                   ),
-                                );
-                                model.notifyListeners();
-                              }
-                            },
-                            child: TextView(
-                              text: 'OK',
-                              textStyle: GoogleFonts.dmSans(
-                                color: AppColor.green,
-                                fontSize: 16.20.sp,
-                                fontWeight: FontWeight.w500,
-                              ),
+                                ),
+                                TextButton(
+                                  onPressed: () {
+                                    if (formKey.currentState!.validate()) {
+                                      model.updateOrderStatus(
+                                        context,
+                                        id: id,
+                                        update: UpdateStatusReasonEntityModel(
+                                          reason: reasonController.text,
+                                          status: 'cancelled',
+                                        ),
+                                      );
+                                      model.notifyListeners();
+                                    }
+                                  },
+                                  child: TextView(
+                                    text: 'OK',
+                                    textStyle: GoogleFonts.dmSans(
+                                      color: AppColor.green,
+                                      fontSize: 16.20.sp,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                      ),
-                ],
-              ),
-            ),
+                    ],
+                  ),
+                ),
+              );
+            },
           );
         },
       );
-    },
-  );
 
   void completeAppointmentDialogBox(context, {String? id}) => showDialog(
-    context: context,
-    builder: (context) {
-      return ViewModelBuilder<LabTechViewModel>.reactive(
-        viewModelBuilder: () => LabTechViewModel(),
-        onViewModelReady: (model) {},
-        disposeViewModel: false,
-        onDispose: (viewModel) {},
-        builder: (_, LabTechViewModel model, __) {
-          return Dialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-            insetPadding: EdgeInsets.symmetric(
-              horizontal: 20.w,
-            ), // Adjust margin here
-            child: Container(
-              width: MediaQuery.of(context).size.width * 0.9, // 90% of screen
-              padding: EdgeInsets.all(16.w),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TextView(
-                    text: 'Complete Appointment',
-                    textStyle: GoogleFonts.dmSans(
-                      color: AppColor.primary,
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(height: 16.h),
-                  model.isLoading
-                      ? SpinKitCircle(color: AppColor.grey1, size: 30.sp)
-                      : Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          TextButton(
-                            onPressed: () {
-                              reasonController.clear();
-                              Navigator.of(context).pop();
-                            },
-                            child: TextView(
-                              text: 'Cancel',
-                              textStyle: GoogleFonts.dmSans(
-                                color: AppColor.fineRed,
-                                fontSize: 16.20.sp,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              model.updateOrderStatus(
-                                context,
-                                id: id,
-                                update: UpdateStatusReasonEntityModel(
-                                  reason: 'Completed this appointment',
-                                  status: 'completed',
-                                ),
-                              );
-                              model.notifyListeners();
-                            },
-                            child: TextView(
-                              text: 'OK',
-                              textStyle: GoogleFonts.dmSans(
-                                color: AppColor.green,
-                                fontSize: 16.20.sp,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        ],
+        context: context,
+        builder: (context) {
+          return ViewModelBuilder<LabTechViewModel>.reactive(
+            viewModelBuilder: () => LabTechViewModel(),
+            onViewModelReady: (model) {},
+            disposeViewModel: false,
+            onDispose: (viewModel) {},
+            builder: (_, LabTechViewModel model, __) {
+              return Dialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                insetPadding: EdgeInsets.symmetric(
+                  horizontal: 20.w,
+                ), // Adjust margin here
+                child: Container(
+                  width:
+                      MediaQuery.of(context).size.width * 0.9, // 90% of screen
+                  padding: EdgeInsets.all(16.w),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextView(
+                        text: 'Complete Appointment',
+                        textStyle: GoogleFonts.dmSans(
+                          color: AppColor.primary,
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                ],
-              ),
-            ),
+                      SizedBox(height: 16.h),
+                      model.isLoading
+                          ? SpinKitCircle(color: AppColor.grey1, size: 30.sp)
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                TextButton(
+                                  onPressed: () {
+                                    reasonController.clear();
+                                    Navigator.of(context).pop();
+                                  },
+                                  child: TextView(
+                                    text: 'Cancel',
+                                    textStyle: GoogleFonts.dmSans(
+                                      color: AppColor.fineRed,
+                                      fontSize: 16.20.sp,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                                TextButton(
+                                  onPressed: () {
+                                    model.updateOrderStatus(
+                                      context,
+                                      id: id,
+                                      update: UpdateStatusReasonEntityModel(
+                                        reason: 'Completed this appointment',
+                                        status: 'completed',
+                                      ),
+                                    );
+                                    model.notifyListeners();
+                                  },
+                                  child: TextView(
+                                    text: 'OK',
+                                    textStyle: GoogleFonts.dmSans(
+                                      color: AppColor.green,
+                                      fontSize: 16.20.sp,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                    ],
+                  ),
+                ),
+              );
+            },
           );
         },
       );
-    },
-  );
 
   void modalBottomSheetReport(
     context, {
@@ -2005,54 +1964,54 @@ class LabTechViewModel extends BaseViewModel {
                                 ), // Optional: Customize the button's icon
                               ),
                             ),
-
                             SizedBox(height: 20.h),
                             model.image != null
                                 ? ClipRRect(
-                                  borderRadius: BorderRadius.circular(10),
-                                  child: Image.file(
-                                    model.image!,
-                                    width: double.infinity,
-                                    height: 130,
-                                    fit: BoxFit.cover,
-                                  ),
-                                )
-                                : dtReport!.imageUrl!.contains(
-                                  'https://res.cloudinary.com',
-                                )
-                                ? GestureDetector(
-                                  onTap: () => model.pickImage(context),
-                                  child: ClipRRect(
                                     borderRadius: BorderRadius.circular(10),
-                                    child: Image.network(
-                                      dtReport.imageUrl!,
+                                    child: Image.file(
+                                      model.image!,
                                       width: double.infinity,
                                       height: 130,
                                       fit: BoxFit.cover,
                                     ),
-                                  ),
-                                )
-                                : TextFormWidget(
-                                  label: 'Select Image',
-                                  labelStyle: TextStyle(
-                                    fontSize: 20.sp,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColor.primary1,
-                                  ),
-                                  border: 10,
-                                  isFilled: true,
-                                  readOnly: true,
-                                  fillColor: AppColor.white,
-                                  suffixWidget: IconButton(
-                                    onPressed: () => model.pickImage(context),
-                                    icon: Icon(
-                                      Icons.arrow_drop_down_sharp,
-                                      size: 20.sp,
-                                      color: AppColor.darkindgrey,
-                                    ),
-                                  ),
-                                ),
-
+                                  )
+                                : dtReport!.imageUrl!.contains(
+                                    'https://res.cloudinary.com',
+                                  )
+                                    ? GestureDetector(
+                                        onTap: () => model.pickImage(context),
+                                        child: ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          child: Image.network(
+                                            dtReport.imageUrl!,
+                                            width: double.infinity,
+                                            height: 130,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                      )
+                                    : TextFormWidget(
+                                        label: 'Select Image',
+                                        labelStyle: TextStyle(
+                                          fontSize: 20.sp,
+                                          fontWeight: FontWeight.w500,
+                                          color: AppColor.primary1,
+                                        ),
+                                        border: 10,
+                                        isFilled: true,
+                                        readOnly: true,
+                                        fillColor: AppColor.white,
+                                        suffixWidget: IconButton(
+                                          onPressed: () =>
+                                              model.pickImage(context),
+                                          icon: Icon(
+                                            Icons.arrow_drop_down_sharp,
+                                            size: 20.sp,
+                                            color: AppColor.darkindgrey,
+                                          ),
+                                        ),
+                                      ),
                             SizedBox(height: 20.h),
                             TextFormWidget(
                               label: 'Summary',
@@ -2073,115 +2032,116 @@ class LabTechViewModel extends BaseViewModel {
                             SizedBox(height: 35.0.h),
                             !model.isLoading
                                 ? Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    GestureDetector(
-                                      onTap: () => Navigator.pop(context),
-                                      child: Container(
-                                        padding:
-                                            isTablet
-                                                ? EdgeInsets.all(12.0.w)
-                                                : EdgeInsets.all(20.0.w),
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            10,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () => Navigator.pop(context),
+                                        child: Container(
+                                          padding: isTablet
+                                              ? EdgeInsets.all(12.0.w)
+                                              : EdgeInsets.all(20.0.w),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                            color: const Color.fromARGB(
+                                              255,
+                                              208,
+                                              234,
+                                              222,
+                                            ),
                                           ),
-                                          color: const Color.fromARGB(
-                                            255,
-                                            208,
-                                            234,
-                                            222,
-                                          ),
-                                        ),
-                                        width: 140.w,
-                                        alignment: Alignment.center,
-                                        child: TextView(
-                                          text: 'Cancel',
-                                          textStyle: GoogleFonts.gabarito(
-                                            color: AppColor.primary1,
-                                            fontSize: 18.0.sp,
-                                            fontWeight: FontWeight.w600,
+                                          width: 140.w,
+                                          alignment: Alignment.center,
+                                          child: TextView(
+                                            text: 'Cancel',
+                                            textStyle: GoogleFonts.gabarito(
+                                              color: AppColor.primary1,
+                                              fontSize: 18.0.sp,
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    GestureDetector(
-                                      onTap: () {
-                                        onEdit
-                                            ? model.updateReport(
-                                              context,
-                                              id: reportId,
-                                              report: AddReportEntityModel(
-                                                userId: dtReport!.userId,
-                                                diagnosisId:
-                                                    dtReport.diagnosisId,
-                                                bookingId: dtReport.bookingId,
-                                                status:
-                                                    statusReportController.text
-                                                        .trim(),
-                                                imageUrl:
-                                                    model
-                                                        .postUserVerificationCloudResponse
-                                                        ?.secureUrl ??
-                                                    dtReport.imageUrl,
-                                                summary:
-                                                    summaryReportController.text
-                                                        .trim(),
-                                              ),
-                                            )
-                                            : model.addReport(
-                                              context,
-                                              report: AddReportEntityModel(
-                                                userId: report!.userId,
-                                                diagnosisId: report.diagnosisId,
-                                                bookingId: report.bookingId,
-                                                status:
-                                                    statusReportController.text
-                                                        .trim(),
-                                                imageUrl:
-                                                    model
+                                      GestureDetector(
+                                        onTap: () {
+                                          onEdit
+                                              ? model.updateReport(
+                                                  context,
+                                                  id: reportId,
+                                                  report: AddReportEntityModel(
+                                                    userId: dtReport!.userId,
+                                                    diagnosisId:
+                                                        dtReport.diagnosisId,
+                                                    bookingId:
+                                                        dtReport.bookingId,
+                                                    status:
+                                                        statusReportController
+                                                            .text
+                                                            .trim(),
+                                                    imageUrl: model
+                                                            .postUserVerificationCloudResponse
+                                                            ?.secureUrl ??
+                                                        dtReport.imageUrl,
+                                                    summary:
+                                                        summaryReportController
+                                                            .text
+                                                            .trim(),
+                                                  ),
+                                                )
+                                              : model.addReport(
+                                                  context,
+                                                  report: AddReportEntityModel(
+                                                    userId: report!.userId,
+                                                    diagnosisId:
+                                                        report.diagnosisId,
+                                                    bookingId: report.bookingId,
+                                                    status:
+                                                        statusReportController
+                                                            .text
+                                                            .trim(),
+                                                    imageUrl: model
                                                         .postUserVerificationCloudResponse
                                                         ?.secureUrl,
-                                                summary:
-                                                    summaryReportController.text
-                                                        .trim(),
-                                              ),
-                                            );
+                                                    summary:
+                                                        summaryReportController
+                                                            .text
+                                                            .trim(),
+                                                  ),
+                                                );
 
-                                        model.notifyListeners();
-                                      },
-                                      child: Container(
-                                        alignment: Alignment.center,
-                                        padding:
-                                            isTablet
-                                                ? EdgeInsets.all(10.w)
-                                                : EdgeInsets.all(20.w),
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            10,
+                                          model.notifyListeners();
+                                        },
+                                        child: Container(
+                                          alignment: Alignment.center,
+                                          padding: isTablet
+                                              ? EdgeInsets.all(10.w)
+                                              : EdgeInsets.all(20.w),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                            color: AppColor.primary1,
                                           ),
-                                          color: AppColor.primary1,
-                                        ),
-                                        child: TextView(
-                                          text:
-                                              onEdit
-                                                  ? 'Update Report'
-                                                  : 'Add Report',
-                                          textStyle: GoogleFonts.gabarito(
-                                            color: AppColor.white,
-                                            fontSize: 18.0.sp,
-                                            fontWeight: FontWeight.w600,
+                                          child: TextView(
+                                            text: onEdit
+                                                ? 'Update Report'
+                                                : 'Add Report',
+                                            textStyle: GoogleFonts.gabarito(
+                                              color: AppColor.white,
+                                              fontSize: 18.0.sp,
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                )
+                                    ],
+                                  )
                                 : SpinKitCircle(
-                                  color: AppColor.primary1,
-                                  size: 34.sp,
-                                ),
+                                    color: AppColor.primary1,
+                                    size: 34.sp,
+                                  ),
                           ],
                         ),
                       );
@@ -2197,463 +2157,463 @@ class LabTechViewModel extends BaseViewModel {
   }
 
   void deleteReportDialogBox(context, {String? reportId}) => showDialog(
-    context: context,
-    builder: (_) {
-      return ViewModelBuilder<LabTechViewModel>.reactive(
-        viewModelBuilder: () => LabTechViewModel(),
-        onViewModelReady: (model) {},
-        disposeViewModel: false,
-        builder: (_, LabTechViewModel model, __) {
-          return AlertDialog(
-            title: TextView(
-              text: 'Delete Report',
-              textStyle: GoogleFonts.dmSans(
-                color: AppColor.fineRed,
-                fontSize: 20.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            content: TextView(
-              text:
-                  'Do you want to delete this report? Clicking OK will permanently delete it.',
-              textStyle: GoogleFonts.dmSans(
-                color: AppColor.black,
-                fontSize: 15.0.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            actions:
-                model.isLoading
+        context: context,
+        builder: (_) {
+          return ViewModelBuilder<LabTechViewModel>.reactive(
+            viewModelBuilder: () => LabTechViewModel(),
+            onViewModelReady: (model) {},
+            disposeViewModel: false,
+            builder: (_, LabTechViewModel model, __) {
+              return AlertDialog(
+                title: TextView(
+                  text: 'Delete Report',
+                  textStyle: GoogleFonts.dmSans(
+                    color: AppColor.fineRed,
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                content: TextView(
+                  text:
+                      'Do you want to delete this report? Clicking OK will permanently delete it.',
+                  textStyle: GoogleFonts.dmSans(
+                    color: AppColor.black,
+                    fontSize: 15.0.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                actions: model.isLoading
                     ? [SpinKitCircle(color: AppColor.primary1, size: 34.sp)]
                     : [
-                      TextButton(
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                        },
-                        child: TextView(
-                          text: 'Cancel',
-                          textStyle: GoogleFonts.dmSans(
-                            color: AppColor.fineRed,
-                            fontSize: 16.20.sp,
-                            fontWeight: FontWeight.w500,
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: TextView(
+                            text: 'Cancel',
+                            textStyle: GoogleFonts.dmSans(
+                              color: AppColor.fineRed,
+                              fontSize: 16.20.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
-                      ),
-                      TextButton(
-                        onPressed: () async {
-                          await model.deleteLabTechDetailReport(
-                            context,
-                            id: reportId!,
-                          );
-                          model.notifyListeners();
-                        },
-                        child: TextView(
-                          text: 'OK',
-                          textStyle: GoogleFonts.dmSans(
-                            color: AppColor.green,
-                            fontSize: 16.20.sp,
-                            fontWeight: FontWeight.w500,
+                        TextButton(
+                          onPressed: () async {
+                            await model.deleteLabTechDetailReport(
+                              context,
+                              id: reportId!,
+                            );
+                            model.notifyListeners();
+                          },
+                          child: TextView(
+                            text: 'OK',
+                            textStyle: GoogleFonts.dmSans(
+                              color: AppColor.green,
+                              fontSize: 16.20.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+              );
+            },
           );
         },
       );
-    },
-  );
 
   void deleteServiceCategoryDialogBox(
     context, {
     String? serviceId,
-  }) => showDialog(
-    context: context,
-    builder: (_) {
-      return ViewModelBuilder<LabTechViewModel>.reactive(
-        viewModelBuilder: () => LabTechViewModel(),
-        onViewModelReady: (model) {},
-        disposeViewModel: false,
-        builder: (_, LabTechViewModel model, __) {
-          return AlertDialog(
-            title: TextView(
-              text: 'Delete Service Category',
-              textStyle: GoogleFonts.dmSans(
-                color: AppColor.fineRed,
-                fontSize: 20.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            content: TextView(
-              text:
-                  'Do you want to delete this service category? Clicking OK will permanently delete it.',
-              textStyle: GoogleFonts.dmSans(
-                color: AppColor.black,
-                fontSize: 15.0.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            actions:
-                model.isLoadingDelCat
+  }) =>
+      showDialog(
+        context: context,
+        builder: (_) {
+          return ViewModelBuilder<LabTechViewModel>.reactive(
+            viewModelBuilder: () => LabTechViewModel(),
+            onViewModelReady: (model) {},
+            disposeViewModel: false,
+            builder: (_, LabTechViewModel model, __) {
+              return AlertDialog(
+                title: TextView(
+                  text: 'Delete Service Category',
+                  textStyle: GoogleFonts.dmSans(
+                    color: AppColor.fineRed,
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                content: TextView(
+                  text:
+                      'Do you want to delete this service category? Clicking OK will permanently delete it.',
+                  textStyle: GoogleFonts.dmSans(
+                    color: AppColor.black,
+                    fontSize: 15.0.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                actions: model.isLoadingDelCat
                     ? [SpinKitCircle(color: AppColor.primary1, size: 34.sp)]
                     : [
-                      TextButton(
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                        },
-                        child: TextView(
-                          text: 'Cancel',
-                          textStyle: GoogleFonts.dmSans(
-                            color: AppColor.fineRed,
-                            fontSize: 16.20.sp,
-                            fontWeight: FontWeight.w500,
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: TextView(
+                            text: 'Cancel',
+                            textStyle: GoogleFonts.dmSans(
+                              color: AppColor.fineRed,
+                              fontSize: 16.20.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
-                      ),
-                      TextButton(
-                        onPressed: () async {
-                          await model.deleteLabTechCategory(
-                            context,
-                            id: serviceId!,
-                          );
-                          await getAllLabTechCategory(context);
-                          model.notifyListeners();
-                        },
-                        child: TextView(
-                          text: 'OK',
-                          textStyle: GoogleFonts.dmSans(
-                            color: AppColor.green,
-                            fontSize: 16.20.sp,
-                            fontWeight: FontWeight.w500,
+                        TextButton(
+                          onPressed: () async {
+                            await model.deleteLabTechCategory(
+                              context,
+                              id: serviceId!,
+                            );
+                            await getAllLabTechCategory(context);
+                            model.notifyListeners();
+                          },
+                          child: TextView(
+                            text: 'OK',
+                            textStyle: GoogleFonts.dmSans(
+                              color: AppColor.green,
+                              fontSize: 16.20.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+              );
+            },
           );
         },
       );
-    },
-  );
 
   void showPatientDialogBox(
     context, {
     GetLabTexhAllPatientsResponseModel? patients,
-  }) => showDialog(
-    context: context,
-    builder: (_) {
-      return ViewModelBuilder<LabTechViewModel>.reactive(
-        viewModelBuilder: () => LabTechViewModel(),
-        onViewModelReady: (model) {},
-        disposeViewModel: false,
-        builder: (_, LabTechViewModel model, __) {
-          return AlertDialog(
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                TextView(
-                  text: 'Patient\'s Details',
-                  textStyle: GoogleFonts.dmSans(
-                    color: AppColor.darkindgrey,
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                patients?.user?.profileImage != null
-                    ? ClipOval(
-                      child: SizedBox.fromSize(
-                        size: const Size.fromRadius(28),
-                        child: Image.network(
-                          patients!.user!.profileImage!.contains('https')
-                              ? '${patients.user?.profileImage}'
-                              : 'https://res.cloudinary.com/dnv6yelbr/image/upload/v1747827538/${patients.user?.profileImage}',
-                          fit: BoxFit.cover,
-                          errorBuilder:
-                              (context, error, stackTrace) =>
-                                  shimmerViewPharm(),
-                        ),
-                      ),
-                    )
-                    : Container(
-                      padding: EdgeInsets.all(28.w),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColor.oneKindgrey,
+  }) =>
+      showDialog(
+        context: context,
+        builder: (_) {
+          return ViewModelBuilder<LabTechViewModel>.reactive(
+            viewModelBuilder: () => LabTechViewModel(),
+            onViewModelReady: (model) {},
+            disposeViewModel: false,
+            builder: (_, LabTechViewModel model, __) {
+              return AlertDialog(
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextView(
+                      text: 'Patient\'s Details',
+                      textStyle: GoogleFonts.dmSans(
+                        color: AppColor.darkindgrey,
+                        fontSize: 20.sp,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
-              ],
-            ),
-            insetPadding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.w),
-            content: SizedBox(
-              width: double.maxFinite,
-              height: 260.h,
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        TextView(
-                          text:
-                              '${patients?.user?.firstName?.capitalize()} ${patients?.user?.lastName?.capitalize()}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.darkindgrey,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        SizedBox(height: 4.w),
-                        TextView(
-                          text:
-                              'Gender: ${patients?.user?.gender?.capitalize() ?? ''}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.greyIt,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-
-                        SizedBox(height: 4.w),
-                        TextView(
-                          text:
-                              'Age: ${calculateAge(patients?.user?.dob ?? '')}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.greyIt,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SizedBox(height: 4.w),
-                        TextView(
-                          text: 'Email Address: ${patients?.user?.email ?? ''}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.grey,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SizedBox(height: 4.w),
-                        TextView(
-                          text:
-                              'Home Address: ${patients?.user?.address ?? ''} ${patients?.user?.city ?? ''}, ${patients?.user?.state ?? ''}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.darkindgrey,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SizedBox(height: 4.w),
-                        TextView(
-                          text: 'Phone Number: ${patients?.user?.phone ?? ''}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.darkindgrey,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SizedBox(height: 4.w),
-                        TextView(
-                          text: 'Summary: ${patients?.summary ?? ''}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.black,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SizedBox(height: 10.w),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 2.w,
-                            horizontal: 6.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: model
-                                .statusValuePatientsColor(patients?.status)
-                                .withOpacity(.2),
-                            borderRadius: BorderRadius.circular(22),
-                          ),
-                          child: TextView(
-                            text: '${patients?.status?.capitalize()}',
-                            textStyle: GoogleFonts.gabarito(
-                              color: model.statusValuePatientsColor(
-                                patients?.status,
+                    patients?.user?.profileImage != null
+                        ? ClipOval(
+                            child: SizedBox.fromSize(
+                              size: const Size.fromRadius(28),
+                              child: Image.network(
+                                patients!.user!.profileImage!.contains('https')
+                                    ? '${patients.user?.profileImage}'
+                                    : 'https://res.cloudinary.com/dnv6yelbr/image/upload/v1747827538/${patients.user?.profileImage}',
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    shimmerViewPharm(),
                               ),
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
+                            ),
+                          )
+                        : Container(
+                            padding: EdgeInsets.all(28.w),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColor.oneKindgrey,
                             ),
                           ),
-                        ),
-                        SizedBox(height: 10.h),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
-                            patients?.imageUrl ?? '',
-                            height: 140.h,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                            errorBuilder:
-                                (context, error, stackTrace) =>
+                  ],
+                ),
+                insetPadding:
+                    EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.w),
+                content: SizedBox(
+                  width: double.maxFinite,
+                  height: 260.h,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TextView(
+                              text:
+                                  '${patients?.user?.firstName?.capitalize()} ${patients?.user?.lastName?.capitalize()}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.darkindgrey,
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            SizedBox(height: 4.w),
+                            TextView(
+                              text:
+                                  'Gender: ${patients?.user?.gender?.capitalize() ?? ''}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.greyIt,
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            SizedBox(height: 4.w),
+                            TextView(
+                              text:
+                                  'Age: ${calculateAge(patients?.user?.dob ?? '')}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.greyIt,
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            SizedBox(height: 4.w),
+                            TextView(
+                              text:
+                                  'Email Address: ${patients?.user?.email ?? ''}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.grey,
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            SizedBox(height: 4.w),
+                            TextView(
+                              text:
+                                  'Home Address: ${patients?.user?.address ?? ''} ${patients?.user?.city ?? ''}, ${patients?.user?.state ?? ''}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.darkindgrey,
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            SizedBox(height: 4.w),
+                            TextView(
+                              text:
+                                  'Phone Number: ${patients?.user?.phone ?? ''}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.darkindgrey,
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            SizedBox(height: 4.w),
+                            TextView(
+                              text: 'Summary: ${patients?.summary ?? ''}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.black,
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            SizedBox(height: 10.w),
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: 2.w,
+                                horizontal: 6.w,
+                              ),
+                              decoration: BoxDecoration(
+                                color: model
+                                    .statusValuePatientsColor(patients?.status)
+                                    .withOpacity(.2),
+                                borderRadius: BorderRadius.circular(22),
+                              ),
+                              child: TextView(
+                                text: '${patients?.status?.capitalize()}',
+                                textStyle: GoogleFonts.gabarito(
+                                  color: model.statusValuePatientsColor(
+                                    patients?.status,
+                                  ),
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: 10.h),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: Image.network(
+                                patients?.imageUrl ?? '',
+                                height: 140.h,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) =>
                                     shimmerViewLabPatient(),
-                          ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
-                ),
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () async {
-                  Navigator.pop(context);
-                },
-                child: TextView(
-                  text: 'OK',
-                  textStyle: GoogleFonts.dmSans(
-                    color: AppColor.green,
-                    fontSize: 16.20.sp,
-                    fontWeight: FontWeight.w500,
                   ),
                 ),
-              ),
-            ],
+                actions: [
+                  TextButton(
+                    onPressed: () async {
+                      Navigator.pop(context);
+                    },
+                    child: TextView(
+                      text: 'OK',
+                      textStyle: GoogleFonts.dmSans(
+                        color: AppColor.green,
+                        fontSize: 16.20.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           );
         },
       );
-    },
-  );
 
   void showPatientReportDialogBox(context, {Datum? patients}) => showDialog(
-    context: context,
-    builder: (_) {
-      return ViewModelBuilder<LabTechViewModel>.reactive(
-        viewModelBuilder: () => LabTechViewModel(),
-        onViewModelReady: (model) {},
-        disposeViewModel: false,
-        builder: (_, LabTechViewModel model, __) {
-          return AlertDialog(
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                TextView(
-                  text: 'Patient\'s Report Details',
-                  textStyle: GoogleFonts.dmSans(
-                    color: AppColor.darkindgrey,
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-            insetPadding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.w),
-            content: SizedBox(
-              width: double.maxFinite,
-              height: 260.h,
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        context: context,
+        builder: (_) {
+          return ViewModelBuilder<LabTechViewModel>.reactive(
+            viewModelBuilder: () => LabTechViewModel(),
+            onViewModelReady: (model) {},
+            disposeViewModel: false,
+            builder: (_, LabTechViewModel model, __) {
+              return AlertDialog(
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        TextView(
-                          text:
-                              '${patients?.user?.firstName?.capitalize()} ${patients?.user?.lastName?.capitalize()}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.darkindgrey,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        SizedBox(height: 4.w),
-                        TextView(
-                          text: 'Age: ${patients?.user?.age ?? ''}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.greyIt,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SizedBox(height: 4.w),
-                        TextView(
-                          text: 'Diagnosis: ${patients?.diagnosis?.name ?? ''}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.grey,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-
-                        SizedBox(height: 4.w),
-                        TextView(
-                          text: 'Summary: ${patients?.summary ?? ''}',
-                          textStyle: GoogleFonts.gabarito(
-                            color: AppColor.black,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SizedBox(height: 10.w),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 2.w,
-                            horizontal: 6.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: model
-                                .statusValuePatientsColor(patients?.status)
-                                .withOpacity(.2),
-                            borderRadius: BorderRadius.circular(22),
-                          ),
-                          child: TextView(
-                            text: '${patients?.status?.capitalize()}',
-                            textStyle: GoogleFonts.gabarito(
-                              color: model.statusValuePatientsColor(
-                                patients?.status,
-                              ),
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 10.h),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
-                            patients?.imageUrl ?? '',
-                            height: 140.h,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                            errorBuilder:
-                                (context, error, stackTrace) =>
-                                    shimmerViewLabPatient(),
-                          ),
-                        ),
-                      ],
+                    TextView(
+                      text: 'Patient\'s Report Details',
+                      textStyle: GoogleFonts.dmSans(
+                        color: AppColor.darkindgrey,
+                        fontSize: 20.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () async {
-                  Navigator.pop(context);
-                },
-                child: TextView(
-                  text: 'OK',
-                  textStyle: GoogleFonts.dmSans(
-                    color: AppColor.green,
-                    fontSize: 16.20.sp,
-                    fontWeight: FontWeight.w500,
+                insetPadding:
+                    EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.w),
+                content: SizedBox(
+                  width: double.maxFinite,
+                  height: 260.h,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TextView(
+                              text:
+                                  '${patients?.user?.firstName?.capitalize()} ${patients?.user?.lastName?.capitalize()}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.darkindgrey,
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            SizedBox(height: 4.w),
+                            TextView(
+                              text: 'Age: ${patients?.user?.age ?? ''}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.greyIt,
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            SizedBox(height: 4.w),
+                            TextView(
+                              text:
+                                  'Diagnosis: ${patients?.diagnosis?.name ?? ''}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.grey,
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            SizedBox(height: 4.w),
+                            TextView(
+                              text: 'Summary: ${patients?.summary ?? ''}',
+                              textStyle: GoogleFonts.gabarito(
+                                color: AppColor.black,
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            SizedBox(height: 10.w),
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: 2.w,
+                                horizontal: 6.w,
+                              ),
+                              decoration: BoxDecoration(
+                                color: model
+                                    .statusValuePatientsColor(patients?.status)
+                                    .withOpacity(.2),
+                                borderRadius: BorderRadius.circular(22),
+                              ),
+                              child: TextView(
+                                text: '${patients?.status?.capitalize()}',
+                                textStyle: GoogleFonts.gabarito(
+                                  color: model.statusValuePatientsColor(
+                                    patients?.status,
+                                  ),
+                                  fontSize: 12.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: 10.h),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: Image.network(
+                                patients?.imageUrl ?? '',
+                                height: 140.h,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    shimmerViewLabPatient(),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+                actions: [
+                  TextButton(
+                    onPressed: () async {
+                      Navigator.pop(context);
+                    },
+                    child: TextView(
+                      text: 'OK',
+                      textStyle: GoogleFonts.dmSans(
+                        color: AppColor.green,
+                        fontSize: 16.20.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           );
         },
       );
-    },
-  );
 
   int calculateAge(String dobString) {
     DateTime dob = DateTime.parse(dobString);
@@ -2691,8 +2651,8 @@ class LabTechViewModel extends BaseViewModel {
       _isLoading = false;
       if (e.toString().contains('The bank account name') ||
           e.toString().contains(
-            'doesn\'t appear to match your profile name.',
-          )) {
+                'doesn\'t appear to match your profile name.',
+              )) {
         AppUtils.snackbar(
           context,
           message:
@@ -2830,100 +2790,103 @@ class LabTechViewModel extends BaseViewModel {
   }
 
   boxMessage(ReceivedMessageResponseModel message) => Column(
-    children: [
-      message.senderType == "MydocLab\\Models\\User"
-          ? Align(
-            alignment: Alignment.topLeft,
-            child: Container(
-              margin: EdgeInsets.only(left: 20.w, right: 100.w, bottom: 20.w),
-
-              padding: EdgeInsets.symmetric(vertical: 4.w, horizontal: 10.w),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(10),
-                  topRight: Radius.circular(10),
-                  bottomLeft: Radius.circular(0),
-                  bottomRight: Radius.circular(10),
-                ),
-                color: AppColor.primary1.withOpacity(.1),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TextView(
-                    text: message.message ?? '',
-                    textStyle: GoogleFonts.dmSans(
-                      fontSize: 15.2.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.darkindgrey,
-                    ),
-                  ),
-                  TextView(
-                    text: DateFormat('hh:mma').format(
-                      DateTime.parse(message.updatedAt.toString()).toLocal(),
-                    ),
-                    textStyle: GoogleFonts.dmSans(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w400,
-                      color: AppColor.darkindgrey,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          )
-          : Align(
-            alignment: Alignment.topRight,
-            child: Container(
-              margin: EdgeInsets.only(right: 20.w, left: 100.w, bottom: 20.w),
-              padding: EdgeInsets.symmetric(vertical: 4.w, horizontal: 10.w),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(10),
-                  topRight: Radius.circular(10),
-                  bottomLeft: Radius.circular(10),
-                  bottomRight: Radius.circular(0),
-                ),
-                color: AppColor.primary1,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  TextView(
-                    text: message.message ?? '',
-                    textStyle: GoogleFonts.dmSans(
-                      fontSize: 15.2.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.white,
-                    ),
-                  ),
-
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      TextView(
-                        text: DateFormat('hh:mma').format(
-                          DateTime.parse(
-                            message.updatedAt.toString(),
-                          ).toLocal(),
-                        ),
-                        textStyle: GoogleFonts.dmSans(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w400,
-                          color: AppColor.white,
-                        ),
+        children: [
+          message.senderType == "MydocLab\\Models\\User"
+              ? Align(
+                  alignment: Alignment.topLeft,
+                  child: Container(
+                    margin:
+                        EdgeInsets.only(left: 20.w, right: 100.w, bottom: 20.w),
+                    padding:
+                        EdgeInsets.symmetric(vertical: 4.w, horizontal: 10.w),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(10),
+                        topRight: Radius.circular(10),
+                        bottomLeft: Radius.circular(0),
+                        bottomRight: Radius.circular(10),
                       ),
-
-                      SizedBox(width: 4.w),
-                      Icon(Icons.check, color: AppColor.white, size: 14.sp),
-                    ],
+                      color: AppColor.primary1.withOpacity(.1),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TextView(
+                          text: message.message ?? '',
+                          textStyle: GoogleFonts.dmSans(
+                            fontSize: 15.2.sp,
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.darkindgrey,
+                          ),
+                        ),
+                        TextView(
+                          text: DateFormat('hh:mma').format(
+                            DateTime.parse(message.updatedAt.toString())
+                                .toLocal(),
+                          ),
+                          textStyle: GoogleFonts.dmSans(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w400,
+                            color: AppColor.darkindgrey,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-            ),
-          ),
-    ],
-  );
+                )
+              : Align(
+                  alignment: Alignment.topRight,
+                  child: Container(
+                    margin:
+                        EdgeInsets.only(right: 20.w, left: 100.w, bottom: 20.w),
+                    padding:
+                        EdgeInsets.symmetric(vertical: 4.w, horizontal: 10.w),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(10),
+                        topRight: Radius.circular(10),
+                        bottomLeft: Radius.circular(10),
+                        bottomRight: Radius.circular(0),
+                      ),
+                      color: AppColor.primary1,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        TextView(
+                          text: message.message ?? '',
+                          textStyle: GoogleFonts.dmSans(
+                            fontSize: 15.2.sp,
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.white,
+                          ),
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            TextView(
+                              text: DateFormat('hh:mma').format(
+                                DateTime.parse(
+                                  message.updatedAt.toString(),
+                                ).toLocal(),
+                              ),
+                              textStyle: GoogleFonts.dmSans(
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w400,
+                                color: AppColor.white,
+                              ),
+                            ),
+                            SizedBox(width: 4.w),
+                            Icon(Icons.check,
+                                color: AppColor.white, size: 14.sp),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+        ],
+      );
 
   void scrollToBottom() {
     if (scrollController1.hasClients) {
@@ -3243,7 +3206,8 @@ class LabTechViewModel extends BaseViewModel {
                                         ),
                                         SizedBox(height: 20.h),
                                         if (model.queryBank != '')
-                                          ...BankCodes().bank_code["data"]!
+                                          ...BankCodes()
+                                              .bank_code["data"]!
                                               .where(
                                                 (w) => w['name']!
                                                     .toLowerCase()
@@ -3293,129 +3257,131 @@ class LabTechViewModel extends BaseViewModel {
                                               )
                                         else
                                           ...BankCodes().bank_code["data"]!.map(
-                                            (i) => Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    bankCode = i['code'];
-                                                    bankCodeTextController
-                                                        .text = i['name']!;
-                                                    model.isOnTogglePassword();
-                                                    model.notifyListeners();
-                                                  },
-                                                  child: SizedBox(
-                                                    width: 250.w,
-                                                    child: TextView(
-                                                      text: i['name'] ?? '',
-                                                      maxLines: 1,
-                                                      textOverflow:
-                                                          TextOverflow.ellipsis,
-                                                      textStyle: TextStyle(
-                                                        color: AppColor.black,
-                                                        fontSize: 16.sp,
-                                                        fontWeight:
-                                                            FontWeight.w400,
+                                                (i) => Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    GestureDetector(
+                                                      onTap: () {
+                                                        bankCode = i['code'];
+                                                        bankCodeTextController
+                                                            .text = i['name']!;
+                                                        model
+                                                            .isOnTogglePassword();
+                                                        model.notifyListeners();
+                                                      },
+                                                      child: SizedBox(
+                                                        width: 250.w,
+                                                        child: TextView(
+                                                          text: i['name'] ?? '',
+                                                          maxLines: 1,
+                                                          textOverflow:
+                                                              TextOverflow
+                                                                  .ellipsis,
+                                                          textStyle: TextStyle(
+                                                            color:
+                                                                AppColor.black,
+                                                            fontSize: 16.sp,
+                                                            fontWeight:
+                                                                FontWeight.w400,
+                                                          ),
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
+                                                    Divider(
+                                                      color: AppColor.greyIt
+                                                          .withOpacity(.2),
+                                                    ),
+                                                  ],
                                                 ),
-                                                Divider(
-                                                  color: AppColor.greyIt
-                                                      .withOpacity(.2),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
+                                              ),
                                       ],
                                     ),
                                   ),
                                 )
                               else
                                 SizedBox.shrink(),
-
                               SizedBox(height: 35.0.h),
                               !model.isLoading
                                   ? Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () => Navigator.pop(context),
-                                        child: Container(
-                                          padding:
-                                              isTablet
-                                                  ? EdgeInsets.all(12.0.w)
-                                                  : EdgeInsets.all(20.0.w),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              10,
-                                            ),
-                                            color: const Color.fromARGB(
-                                              255,
-                                              208,
-                                              234,
-                                              222,
-                                            ),
-                                          ),
-                                          width: 140.w,
-                                          alignment: Alignment.center,
-                                          child: TextView(
-                                            text: 'Cancel',
-                                            textStyle: GoogleFonts.gabarito(
-                                              color: AppColor.primary1,
-                                              fontSize: 18.0.sp,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      GestureDetector(
-                                        onTap: () {
-                                          if (formKeySave.currentState!
-                                              .validate()) {
-                                            model.saveBankAccount(
-                                              context,
-                                              bankEntity: BankSaveEntityModel(
-                                                accountNumber:
-                                                    accountNumberTextController
-                                                        .text
-                                                        .trim(),
-                                                bankCode: bankCode,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        GestureDetector(
+                                          onTap: () => Navigator.pop(context),
+                                          child: Container(
+                                            padding: isTablet
+                                                ? EdgeInsets.all(12.0.w)
+                                                : EdgeInsets.all(20.0.w),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                10,
                                               ),
-                                            );
-                                          }
-                                          model.notifyListeners();
-                                        },
-                                        child: Container(
-                                          alignment: Alignment.center,
-                                          padding:
-                                              isTablet
-                                                  ? EdgeInsets.all(10.w)
-                                                  : EdgeInsets.all(20.w),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              10,
+                                              color: const Color.fromARGB(
+                                                255,
+                                                208,
+                                                234,
+                                                222,
+                                              ),
                                             ),
-                                            color: AppColor.primary1,
-                                          ),
-                                          child: TextView(
-                                            text: 'Save Account',
-                                            textStyle: GoogleFonts.gabarito(
-                                              color: AppColor.white,
-                                              fontSize: 18.0.sp,
-                                              fontWeight: FontWeight.w600,
+                                            width: 140.w,
+                                            alignment: Alignment.center,
+                                            child: TextView(
+                                              text: 'Cancel',
+                                              textStyle: GoogleFonts.gabarito(
+                                                color: AppColor.primary1,
+                                                fontSize: 18.0.sp,
+                                                fontWeight: FontWeight.w600,
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  )
+                                        GestureDetector(
+                                          onTap: () {
+                                            if (formKeySave.currentState!
+                                                .validate()) {
+                                              model.saveBankAccount(
+                                                context,
+                                                bankEntity: BankSaveEntityModel(
+                                                  accountNumber:
+                                                      accountNumberTextController
+                                                          .text
+                                                          .trim(),
+                                                  bankCode: bankCode,
+                                                ),
+                                              );
+                                            }
+                                            model.notifyListeners();
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.center,
+                                            padding: isTablet
+                                                ? EdgeInsets.all(10.w)
+                                                : EdgeInsets.all(20.w),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                10,
+                                              ),
+                                              color: AppColor.primary1,
+                                            ),
+                                            child: TextView(
+                                              text: 'Save Account',
+                                              textStyle: GoogleFonts.gabarito(
+                                                color: AppColor.white,
+                                                fontSize: 18.0.sp,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    )
                                   : SpinKitCircle(
-                                    color: AppColor.primary1,
-                                    size: 34.sp,
-                                  ),
+                                      color: AppColor.primary1,
+                                      size: 34.sp,
+                                    ),
                             ],
                           ),
                         ),
@@ -3506,81 +3472,81 @@ class LabTechViewModel extends BaseViewModel {
                                 controller: amountTextController,
                                 validator: AppValidator.validateInt(),
                               ),
-
                               SizedBox(height: 35.0.h),
                               !model.isLoading
                                   ? Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () => Navigator.pop(context),
-                                        child: Container(
-                                          padding:
-                                              isTablet
-                                                  ? EdgeInsets.all(12.0.w)
-                                                  : EdgeInsets.all(20.0.w),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              10,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        GestureDetector(
+                                          onTap: () => Navigator.pop(context),
+                                          child: Container(
+                                            padding: isTablet
+                                                ? EdgeInsets.all(12.0.w)
+                                                : EdgeInsets.all(20.0.w),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                10,
+                                              ),
+                                              color: const Color.fromARGB(
+                                                255,
+                                                208,
+                                                234,
+                                                222,
+                                              ),
                                             ),
-                                            color: const Color.fromARGB(
-                                              255,
-                                              208,
-                                              234,
-                                              222,
+                                            width: 140.w,
+                                            alignment: Alignment.center,
+                                            child: TextView(
+                                              text: 'Cancel',
+                                              textStyle: GoogleFonts.gabarito(
+                                                color: AppColor.primary1,
+                                                fontSize: 18.0.sp,
+                                                fontWeight: FontWeight.w600,
+                                              ),
                                             ),
                                           ),
-                                          width: 140.w,
-                                          alignment: Alignment.center,
-                                          child: TextView(
-                                            text: 'Cancel',
-                                            textStyle: GoogleFonts.gabarito(
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            if (formKeyWithdraw.currentState!
+                                                .validate()) {
+                                              model.withdrawFundsToAccount(
+                                                amountTextController.text
+                                                    .trim(),
+                                              );
+                                            }
+                                            model.notifyListeners();
+                                          },
+                                          child: Container(
+                                            alignment: Alignment.center,
+                                            padding: isTablet
+                                                ? EdgeInsets.all(10.w)
+                                                : EdgeInsets.all(20.w),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                10,
+                                              ),
                                               color: AppColor.primary1,
-                                              fontSize: 18.0.sp,
-                                              fontWeight: FontWeight.w600,
+                                            ),
+                                            child: TextView(
+                                              text: 'Withdraw Funds',
+                                              textStyle: GoogleFonts.gabarito(
+                                                color: AppColor.white,
+                                                fontSize: 18.0.sp,
+                                                fontWeight: FontWeight.w600,
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                      GestureDetector(
-                                        onTap: () {
-                                          if (formKeyWithdraw.currentState!
-                                              .validate()) {
-                                            model.withdrawFundsToAccount(
-                                              amountTextController.text.trim(),
-                                            );
-                                          }
-                                          model.notifyListeners();
-                                        },
-                                        child: Container(
-                                          alignment: Alignment.center,
-                                          padding:
-                                              isTablet
-                                                  ? EdgeInsets.all(10.w)
-                                                  : EdgeInsets.all(20.w),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              10,
-                                            ),
-                                            color: AppColor.primary1,
-                                          ),
-                                          child: TextView(
-                                            text: 'Withdraw Funds',
-                                            textStyle: GoogleFonts.gabarito(
-                                              color: AppColor.white,
-                                              fontSize: 18.0.sp,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  )
+                                      ],
+                                    )
                                   : SpinKitCircle(
-                                    color: AppColor.primary1,
-                                    size: 34.sp,
-                                  ),
+                                      color: AppColor.primary1,
+                                      size: 34.sp,
+                                    ),
                             ],
                           ),
                         ),
